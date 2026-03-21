@@ -1,0 +1,60 @@
+package pn.bank.bank_client_services.rest;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import pn.bank.bank_client_services.entities.Account;
+import pn.bank.bank_client_services.repo.BankAccountRepo;
+import pn.bank.bank_client_services.services.BankClientService;
+
+import java.util.ArrayList;
+import java.util.Optional;
+
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+
+@WebMvcTest(BankAccountRest.class)
+class BankAccountRestTest {
+
+    @Autowired
+    private MockMvc mvc;
+
+    @MockitoBean
+    private BankAccountRepo bankAccountRepo;
+
+    @MockitoBean
+    private BankClientService bankClientService;
+
+    private Account bc;
+
+    @BeforeEach
+    void init() {
+        bc = new Account("b", "p");
+    }
+
+    @Test
+    void findById() throws Exception {
+        Mockito.when(bankClientService.findById(1L)).thenReturn(Optional.of(bc));
+
+        mvc.perform(MockMvcRequestBuilders.get("/api/bc/2")
+                        .contentType(MediaType.APPLICATION_JSON_VALUE))
+                .andExpect(status().isOk());
+
+    }
+
+    @Test
+    void getAllClients() throws Exception {
+        Mockito.when(bankClientService.findAll()).thenReturn(new ArrayList<>());
+
+        mvc.perform(MockMvcRequestBuilders.get("/api/bc/2")
+                        .contentType(MediaType.APPLICATION_JSON_VALUE))
+                .andExpect(status().isOk());
+
+    }
+}
