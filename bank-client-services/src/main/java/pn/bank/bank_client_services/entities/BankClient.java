@@ -17,9 +17,9 @@ public class BankClient {
     private String login;
     private String password;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "account_id", referencedColumnName = "id")
-    private Account account;
 
-
+    public BankClient(String login, String password) {
+        this.login = login;
+        this.password = password;
+    }
 }

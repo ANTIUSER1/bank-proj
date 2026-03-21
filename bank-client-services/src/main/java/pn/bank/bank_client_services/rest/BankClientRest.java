@@ -25,9 +25,10 @@ public class BankClientRest {
     public Optional<BankClient> getAllClients(@PathVariable("id") Long id) {
         return bankClientService.findById(id);
     }
-
-    @PutMapping
-    public BankClient saveNew(@RequestBody BankClient bc) {
-        return bankClientService.save(bc);
+    @GetMapping("create/{n}")
+    public  List<BankClient> createClients(@PathVariable("n") int n) {
+        return bankClientService.createBankClients(n);
     }
+
+
 }
