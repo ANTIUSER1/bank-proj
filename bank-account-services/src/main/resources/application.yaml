@@ -1,0 +1,31 @@
+service:
+  client-url: "http://192.168.2.200:8765"
+
+
+server:
+  port: 8767
+
+
+
+spring:
+  application:
+    name: bank-account-services
+
+
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  datasource:
+    platform: postgres
+    url: jdbc:postgresql://192.168.2.200:5432/yapract?currentSchema=bankac
+    username: postgres
+    password: 123
+    driverClassName: org.postgresql.Driver
+
+
+
+
+
+
