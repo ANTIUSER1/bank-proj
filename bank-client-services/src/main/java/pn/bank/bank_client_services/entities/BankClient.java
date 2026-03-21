@@ -17,6 +17,8 @@ public class BankClient {
     private String login;
     private String password;
 
+    public BankClient() {
+    }
 
     public BankClient(String login, String password) {
         this.login = login;
