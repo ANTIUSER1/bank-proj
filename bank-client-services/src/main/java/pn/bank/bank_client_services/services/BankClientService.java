@@ -16,7 +16,7 @@ public class BankClientService {
     @Autowired
     private BankClientRepo bankClientRepo;
 
-    public List<BankClient> getAllClients() {
+    public List<BankClient> findAll() {
         return bankClientRepo.findAll();
     }
 
@@ -24,9 +24,6 @@ public class BankClientService {
         return bankClientRepo.findById(id);
     }
 
-    public BankClient save(BankClient bc) {
-        return bankClientRepo.save(bc);
-    }
 
     public List<BankClient> createBankClients(int N){
         List<BankClient> result =new ArrayList<>(N);

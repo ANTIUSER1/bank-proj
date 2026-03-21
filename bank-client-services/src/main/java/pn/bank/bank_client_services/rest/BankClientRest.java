@@ -18,13 +18,14 @@ public class BankClientRest {
 
     @GetMapping
     public List<BankClient> findById() {
-        return bankClientService.getAllClients();
+        return bankClientService.findAll();
     }
 
     @GetMapping("/{id}")
     public Optional<BankClient> getAllClients(@PathVariable("id") Long id) {
         return bankClientService.findById(id);
     }
+
     @GetMapping("create/{n}")
     public  List<BankClient> createClients(@PathVariable("n") int n) {
         return bankClientService.createBankClients(n);
