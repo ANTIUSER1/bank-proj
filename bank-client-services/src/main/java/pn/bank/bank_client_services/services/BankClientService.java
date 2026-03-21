@@ -25,15 +25,15 @@ public class BankClientService {
     }
 
 
-    public List<BankClient> createBankClients(int N){
-        List<BankClient> result =new ArrayList<>(N);
-        for (int k=0;k<N;k++){
-            long last= (long) ((System.currentTimeMillis()+System.nanoTime())*Math.random());
-           String s=last+"";
-            s=s.substring(s.length()-5);
-            BankClient bc =new BankClient("bc-"+s, "pw-"+s);
+    public List<BankClient> createBankClients(int N) {
+        List<BankClient> result = new ArrayList<>(N);
+        for (int k = 0; k < N; k++) {
+            long last = (long) ((System.currentTimeMillis() + System.nanoTime()) * Math.random());
+            String s = last + "";
+            s = s.substring(s.length() - 5);
+            BankClient bc = new BankClient("bc-" + s, "pw-" + s);
             result.add(bc);
         }
-            return bankClientRepo.saveAll(result);
+        return bankClientRepo.saveAll(result);
     }
 }

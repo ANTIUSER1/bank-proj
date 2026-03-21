@@ -7,12 +7,9 @@ import org.mockito.Mockito;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import pn.bank.bank_client_services.entities.BankClient;
-import pn.bank.bank_client_services.repo.BankClientRepo;
 
 import java.util.ArrayList;
 import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 class BankClientServiceTest {
@@ -21,13 +18,13 @@ class BankClientServiceTest {
 //    private BankClientRepo bankClientRepo;
 
     @MockitoBean
-    private BankClientService bankClientService ;
+    private BankClientService bankClientService;
 
     private BankClient bc;
 
     @BeforeEach
-    void init(){
-        bc=new BankClient("b","p");
+    void init() {
+        bc = new BankClient("b", "p");
     }
 
     @Test
