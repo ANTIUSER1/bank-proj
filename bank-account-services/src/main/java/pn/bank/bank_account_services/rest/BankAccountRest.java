@@ -1,27 +1,23 @@
-package pn.bank.bank_client_services.rest;
+package pn.bank.bank_account_services.rest;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import pn.bank.bank_client_services.entities.Account;
-import pn.bank.bank_client_services.services.BankClientService;
 
-import java.util.List;
-import java.util.Optional;
+import pn.bank.bank_account_services.entities.Account;
+
 
 @RestController
-@RequestMapping("/api/bc")
+@RequestMapping("/api/ac")
 public class BankAccountRest {
 
     @Autowired
-    private BankClientService bankClientService;
+    private BankAccountRest bankClientService;
 
     @GetMapping( produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<Account> findById() {
+    public List<Acco> findById() {
         return bankClientService.findAll();
     }
 
@@ -30,9 +26,9 @@ public class BankAccountRest {
         return bankClientService.findById(id);
     }
 
-    @GetMapping(name = "create/{n}",  produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<Account> createClients(@PathVariable("n") int n) {
-        return bankClientService.createBankClients(n);
+    @GetMapping(name = "create/{cid}",  produces = MediaType.APPLICATION_JSON_VALUE)
+    public Account  createClients(@PathVariable("cid") Long cid) {
+        return bankClientService.createAccount(   cid);
     }
 
 

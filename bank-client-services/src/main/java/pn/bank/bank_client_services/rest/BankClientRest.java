@@ -31,7 +31,7 @@ public class BankClientRest {
         return bankClientService.findById(id);
     }
 
-    @GetMapping(name = "create/{n}",  produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "create/{n}",  produces = MediaType.APPLICATION_JSON_VALUE)
     public List<BankClient> createClients(@PathVariable("n") int n) {
         return bankClientService.createBankClients(n);
     }

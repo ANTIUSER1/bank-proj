@@ -12,7 +12,7 @@ public class BankClient {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+    private Long id;
 
     private String login;
     private String password;

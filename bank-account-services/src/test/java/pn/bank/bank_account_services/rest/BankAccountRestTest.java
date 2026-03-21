@@ -11,7 +11,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import pn.bank.bank_client_services.entities.Account;
 import pn.bank.bank_client_services.repo.BankAccountRepo;
-import pn.bank.bank_client_services.services.BankClientService;
+import pn.bank.bank_client_services.services.BankAccountService;
 
 import java.util.ArrayList;
 import java.util.Optional;
@@ -29,7 +29,7 @@ class BankAccountRestTest {
     private BankAccountRepo bankAccountRepo;
 
     @MockitoBean
-    private BankClientService bankClientService;
+    private BankAccountService bankClientService;
 
     private Account bc;
 
