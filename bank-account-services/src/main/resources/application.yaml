@@ -1,9 +1,9 @@
 service:
-  client-url: "http://192.168.2.200:8765"
+  client-url: "http://192.168.2.200:8800"
 
 
 server:
-  port: 8767
+  port: 8801
 
 
 
