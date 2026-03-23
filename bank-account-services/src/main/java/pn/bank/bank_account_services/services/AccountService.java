@@ -9,6 +9,13 @@ import pn.bank.bank_account_services.entities.Account;
 import pn.bank.bank_account_services.repo.AccountRepo;
 import reactor.core.publisher.Flux;
 
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import java.net.URL;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -19,16 +26,15 @@ public class AccountService {
     @Value("${service.client-url}")
     String clientUrl;
 
+    HttpClient httpClient;
 
-
-    private WebClient webClient;
 
     @Autowired
     private AccountRepo accountRepo;
 
     @PostConstruct
     public  void init(){
-        webClient=WebClient.create();
+        httpClient = HttpClient.newHttpClient();
     }
 
     public List<Account> findAll() {
@@ -39,16 +45,24 @@ public class AccountService {
         return accountRepo.findById(id);
     }
 
-    public List<Account> findByClientId(Long cid) {
-        webClient = webClient.mutate()
-                .baseUrl(clientUrl + "/" + cid).build();
-        Flux<Account> accountFlux = webClient.get().retrieve().bodyToFlux(Account.class);
-        List<Account> accountList = accountFlux.collectList().block();
-
-        for (Account acc : accountList) {
-            System.out.println("    --------ACCOUNT " + acc);
-        }
-        return accountList;
+    public List<Account> findByClientId(Long cid) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(clientUrl+"/api/bc/"+cid))
+                .GET()
+                .build();
+        HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println("response body: " + response.body());
+        System.out.println("response body: " + response.body());
+        System.out.println("response body: " + response.body());
+        System.out.println("response body: " + response.body());
+        System.out.println("response body: " + response.body());
+        System.out.println("response body: " + response.body());
+        System.out.println("response body: " + response.body());
+        System.out.println("response body: " + response.body());
+if(response.body()!=null){
+    return accountRepo.findByClientId(cid);
+}
+        return new ArrayList<>();
     }
 
 

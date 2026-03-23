@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import pn.bank.bank_account_services.entities.Account;
 import pn.bank.bank_account_services.services.AccountService;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
@@ -30,7 +31,8 @@ public class AccountRest {
     }
 
     @GetMapping("/client/{cid}")
-    public List<Account> findByClientId(@PathVariable("cid")  Long cid){
+    public List<Account> findByClientId(@PathVariable("cid")  Long cid) throws IOException, InterruptedException {
+       System.out.println(" CLIENT BY ID "+cid);
         return accountService.findByClientId(cid);
     }
 
