@@ -32,14 +32,32 @@ public class AccountRest {
 
     @GetMapping("/client/{cid}")
     public List<Account> findByClientId(@PathVariable("cid")  Long cid) throws IOException, InterruptedException {
-       System.out.println(" CLIENT BY ID "+cid);
         return accountService.findByClientId(cid);
     }
 
+    @GetMapping("/transfer/{fromId}/{toId}/{summ}")
+   public List<Account> transferMoney(
+            @PathVariable("fromId")  Long fromId,
+            @PathVariable("toId")  Long toId,
+            @PathVariable("summ")    Double summ){
+        return accountService.transferMoney(fromId,toId, summ);
+   }
+
+
+
+
+
+
+    //************************************
     @GetMapping("/add/{cid}/{N}")
     public List<Account> createAccountsForClient(
             @PathVariable("cid")    Long cid,
             @PathVariable("N")    int N){
         return accountService.createAccountsForClient(cid, N);
     }
+    //************************************
+
+
+
+
 }
