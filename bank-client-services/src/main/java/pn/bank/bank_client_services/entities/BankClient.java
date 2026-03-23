@@ -2,10 +2,12 @@ package pn.bank.bank_client_services.entities;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.ToString;
 
 
 @Data
 @Entity
+@ToString
 @Table(name = "clients")
 public class BankClient {
 
