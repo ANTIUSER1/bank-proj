@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/ac")
 public class AccountRest {
 
     @Autowired
@@ -34,4 +34,10 @@ public class AccountRest {
         return accountService.findByClientId(cid);
     }
 
+    @GetMapping("/add/{cid}/{N}")
+    public List<Account> createAccountsForClient(
+            @PathVariable("cid")    Long cid,
+            @PathVariable("N")    int N){
+        return accountService.createAccountsForClient(cid, N);
+    }
 }
