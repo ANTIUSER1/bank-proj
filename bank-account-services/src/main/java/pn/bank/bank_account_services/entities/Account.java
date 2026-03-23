@@ -2,13 +2,13 @@ package pn.bank.bank_account_services.entities;
 
 import jakarta.persistence.*;
 import lombok.Data;
-
+import lombok.ToString;
 
 @Data
 @Entity
+@ToString
 @Table(name = "accounts")
 public class Account {
-
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -17,12 +17,18 @@ public class Account {
     private Long clientId;
     private Double money;
 
+    public Account() {
+        this.money=0d;
+    }
+
     public Account(Long clientId, Double money) {
         this.clientId = clientId;
         this.money = money;
     }
 
-    public Account() {
+    public Account changeMoney(Double summ){
+        this.money+=summ;
+        return this;
     }
 
 }
