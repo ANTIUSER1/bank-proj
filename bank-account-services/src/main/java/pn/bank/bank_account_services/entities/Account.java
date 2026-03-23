@@ -18,7 +18,7 @@ public class Account {
     private Double money;
 
     public Account() {
-        this.money=0d;
+        this.money = 0d;
     }
 
     public Account(Long clientId, Double money) {
@@ -26,8 +26,8 @@ public class Account {
         this.money = money;
     }
 
-    public Account changeMoney(Double summ){
-        this.money+=summ;
+    public Account changeMoney(Double summ) {
+        this.money += summ;
         return this;
     }
 
