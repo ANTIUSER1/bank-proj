@@ -2,13 +2,13 @@
 
 
 server:
-  port: 8880
+  port: 8801
 
 spring:
   application:
     name: account
   config:
-    import: configserver:http://localhost:9999 # Параметры подключения к Config Server
+    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
 #    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
 
 

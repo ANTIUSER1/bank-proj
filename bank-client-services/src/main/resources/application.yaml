@@ -1,24 +1,36 @@
+
 server:
   port: 8800
 
-
-
 spring:
   application:
-    name: bank-client-services
+    name: client
+  config:
+    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
+#    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
 
 
-  jpa:
-    database: POSTGRESQL
-    show-sql: true
-    hibernate:
-      ddl-auto: update
-  datasource:
-    platform: postgres
-    url: jdbc:postgresql://192.168.2.200:5432/yapract?currentSchema=bankbc
-    username: postgres
-    password: 123
-    driverClassName: org.postgresql.Driver
+#server:
+#  port: 8800
+#
+#
+#
+#spring:
+#  application:
+#    name: bank-client-services
+#
+#
+#  jpa:
+#    database: POSTGRESQL
+#    show-sql: true
+#    hibernate:
+#      ddl-auto: update
+#  datasource:
+#    platform: postgres
+#    url: jdbc:postgresql://192.168.2.200:5432/yapract?currentSchema=bankbc
+#    username: postgres
+#    password: 123
+#    driverClassName: org.postgresql.Driver
 
 
 

@@ -1,14 +1,9 @@
 server:
   port: 9999
 
-
-
-
 spring:
   application:
     name: bank-cloud-server-config
-
-
 
   profiles:
     active: native # Профиль native необходимо включать для
