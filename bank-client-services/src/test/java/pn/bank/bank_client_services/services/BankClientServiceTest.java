@@ -14,8 +14,6 @@ import java.util.Optional;
 @SpringBootTest
 class BankClientServiceTest {
 
-//    @MockitoBean
-//    private BankClientRepo bankClientRepo;
 
     @MockitoBean
     private BankClientService bankClientService;
