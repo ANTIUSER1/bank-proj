@@ -1,25 +1,44 @@
-service:
-  client-url: "http://192.168.2.200:8800"
+
 
 
 server:
-  port: 8801
+  port: 8880
 
 spring:
   application:
-    name: bank-account-services
+    name: account
+  config:
+    import: configserver:http://localhost:9999 # Параметры подключения к Config Server
+#    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
 
 
-  jpa:
-    database: POSTGRESQL
-    show-sql: true
-    hibernate:
-      ddl-auto: update
-  datasource:
-    platform: postgres
-    url: jdbc:postgresql://192.168.2.200:5432/yapract?currentSchema=bankac
-    username: postgres
-    password: 123
-    driverClassName: org.postgresql.Driver
 
 
+
+
+
+#service:
+#  client-url: "http://192.168.2.200:8800"
+#
+#
+#server:
+#  port: 8801
+#
+#spring:
+#  application:
+#    name: bank-account-services
+#
+#
+#  jpa:
+#    database: POSTGRESQL
+#    show-sql: true
+#    hibernate:
+#      ddl-auto: update
+#  datasource:
+#    platform: postgres
+#    url: jdbc:postgresql://192.168.2.200:5432/yapract?currentSchema=bankac
+#    username: postgres
+#    password: 123
+#    driverClassName: org.postgresql.Driver
+#
+#
