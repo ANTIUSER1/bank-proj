@@ -37,8 +37,7 @@ class AccountServiceTest {
     @Test
     void findById() {
         Mockito.when(accountService.findById(1L)).thenReturn(Optional.of(acFrom));
-      System.out.println( "AAA "+accountService.findById(1L).get());
-        Assertions.assertEquals(1L,accountService.findById(1L).get().getId() );
+         Assertions.assertEquals(1L,accountService.findById(1L).get().getId() );
         Assertions.assertTrue(accountService.findById(1L).isPresent() );
     }
 
