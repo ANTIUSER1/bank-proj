@@ -1,3 +1,9 @@
+server:
+  port: 8802
+
+
 spring:
   application:
     name: bank-front-service
+
+
