@@ -5,54 +5,38 @@ spring:
   application:
     name: bank-gateway-service
 
-
-
   cloud:
     discovery:
       client:
         simple:
           instances:
-            bank-client: # Мы не используем Service Discovery, поэтому перечислим хосты самостоятельно
+            bank-client-service:   # Мы не используем Service Discovery, поэтому перечислим хосты самостоятельно
               - uri: http://192.168.2.200:8800
-#              - uri: http://192.168.2.200:8810
-#            bank-account: # Мы не используем Service Discovery, поэтому перечислим хосты самостоятельно
-#              - uri: http://192.168.2.200:8801
-#              - uri: http://192.168.2.200:8811
 
 
     gateway:
-      mvc:
-        routes:
-          ##   CLIENTS
-          - id: bank-client-0  # ID роута
-            uri: http://192.168.2.200:8800  # URI целевого микросервиса
-            predicates:
-              - Path=/bank-client/**   # URI поступающего в Gateway запроса
-            filters:
-              - RewritePath=/bank-client/?(?<segment>.*), /$\{segment}
+      routes:
+        - id: property-printer-route  # ID роута
+          uri: lb://property-printer-service  # URI микросервиса, на который следует перенаправлять запрос
+          predicates:
+            - Path=/property-printer/** # URI поступающего в гейтвей запроса, которому матчится роут
+          filters:
+            - RewritePath=/property-printer/?(?<segment>.*), /$\{segment} # фильтр, модифицирующий запрос к целевому сервису (убирается имя сервиса в начале)
 
-#          - id: bank-client-1  # ID роута
-#            uri: http://192.168.2.200:8810  # URI целевого микросервиса
-#            predicates:
-#              - Path=/bank-client-1/**   # URI поступающего в Gateway запроса
-#            filters:
-#              - RewritePath=/bank-client-1/?(?<segment>.*), /$\{segment}
-#
-#
-#          ##   ACCOUNTS
-#          - id: bank-account-0  # ID роута
-#            uri: http://192.168.2.200:8801  # URI целевого микросервиса
-#            predicates:
-#              - Path=/bank-client-0/**   # URI поступающего в Gateway запроса
-#            filters:
-#              - RewritePath=/bank-account-0/?(?<segment>.*), /$\{segment}
-#
-#          - id: bank-account-1  # ID роута
-#            uri: http://192.168.2.200:8811  # URI целевого микросервиса
-#            predicates:
-#              - Path=/bank-client-1/**   # URI поступающего в Gateway запроса
-#            filters:
-#              - RewritePath=/bank-account-1/?(?<segment>.*), /$\{segment}
-#
 
+#            bank-client-service: # Мы не используем Service Discovery, поэтому перечислим хосты самостоятельно
+#              - uri: http://192.168.2.200:8800
+
+
+#    gateway:
+#      mvc:
+#        routes:
+#              ##   CLIENTS
+#          - id: bank-client-route  # ID роута
+#            uri: lb://bank-client-service # URI целевого микросервиса
+#            predicates:
+#              - Path=/bank-client-service/**   # URI поступающего в Gateway запроса
+#            filters:
+#              - RewritePath=/bank-client/?(?<segment>.*), /$\{segment}
+#
 
