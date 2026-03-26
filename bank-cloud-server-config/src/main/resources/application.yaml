@@ -8,6 +8,8 @@ spring:
   profiles:
     active: native # Профиль native необходимо включать для
     #  поддержки хранилища в локальной файловой системе
+
+
   cloud:
     config:
       server:
