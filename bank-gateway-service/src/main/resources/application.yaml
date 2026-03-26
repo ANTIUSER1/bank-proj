@@ -16,12 +16,13 @@ spring:
 
     gateway:
       routes:
-        - id: property-printer-route  # ID роута
-          uri: lb://property-printer-service  # URI микросервиса, на который следует перенаправлять запрос
+        - id: bank-client-service-route  # ID роута
+          uri: http://192.168.2.200:8800  # URI микросервиса, на который следует перенаправлять запрос
+#          uri: lb://bank-client-service  # URI микросервиса, на который следует перенаправлять запрос
           predicates:
-            - Path=/property-printer/** # URI поступающего в гейтвей запроса, которому матчится роут
+            - Path=/client/** # URI поступающего в гейтвей запроса, которому матчится роут
           filters:
-            - RewritePath=/property-printer/?(?<segment>.*), /$\{segment} # фильтр, модифицирующий запрос к целевому сервису (убирается имя сервиса в начале)
+            - RewritePath=/client/?(?<segment>.*), /$\{segment} # фильтр, модифицирующий запрос к целевому сервису (убирается имя сервиса в начале)
 
 
 #            bank-client-service: # Мы не используем Service Discovery, поэтому перечислим хосты самостоятельно
