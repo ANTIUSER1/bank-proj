@@ -7,6 +7,14 @@ spring:
     name: bank-gateway-server
 
 
+#eureka:
+#  client:
+#    register-with-eureka: true
+#    fetch-registry: true
+#    serviceUrl:
+#      defaultZone: http://192.168.2.200:9090/eureka/
+
+
   cloud:
     discovery:
       client:
