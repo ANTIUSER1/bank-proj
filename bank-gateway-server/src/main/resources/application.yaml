@@ -14,10 +14,13 @@ spring:
           instances:
             bank-client-service:   # Мы не используем Service Discovery, поэтому перечислим хосты самостоятельно
               - uri: http://192.168.2.200:8080
+            bank-account-service:   # Мы не используем Service Discovery, поэтому перечислим хосты самостоятельно
+              - uri: http://192.168.2.200:8081
 
 
     gateway:
       routes:
+        # CLIENT
         - id: bank-client-service-route  # ID роута
 #          uri: http://192.168.2.200:8800  # URI микросервиса, на который следует перенаправлять запрос
           uri: lb://bank-client-service  # URI микросервиса, на который следует перенаправлять запрос
@@ -26,3 +29,11 @@ spring:
           filters:
             - RewritePath=/client/?(?<segment>.*), /$\{segment} # фильтр, модифицирующий запрос к целевому сервису (убирается имя сервиса в начале)
 
+        # ACCOUNTS
+        - id: bank-account-service-route  # ID роута
+          #          uri: http://192.168.2.200:8800  # URI микросервиса, на который следует перенаправлять запрос
+          uri: lb://bank-account-service  # URI микросервиса, на который следует перенаправлять запрос
+          predicates:
+            - Path=/account/** # URI поступающего в гейтвей запроса, которому матчится роут
+          filters:
+            - RewritePath=/account/?(?<segment>.*), /$\{segment} # фильтр, модифицирующий запрос к целевому сервису (убирается имя сервиса в начале)

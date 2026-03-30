@@ -1,8 +1,6 @@
 
-
-
 server:
-  port: 8801
+  port: 8081
 
 spring:
   application:
@@ -16,8 +14,8 @@ eureka:
   instance:
     hostname: 192.168.2.200
 
-  client:
-    register-with-eureka: true
-    fetch-registry: true
-    serviceUrl:
-      defaultZone: http://192.168.2.200:9090/eureka/
+#  client:
+#    register-with-eureka: true
+#    fetch-registry: true
+#    serviceUrl:
+#      defaultZone: http://192.168.2.200:9090/eureka/
