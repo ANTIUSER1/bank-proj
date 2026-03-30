@@ -1,5 +1,5 @@
 service:
-  client-url: "http://192.168.2.200:8800"
+  client-url: "http://192.168.2.200:8080"
 
 spring:
   application:
