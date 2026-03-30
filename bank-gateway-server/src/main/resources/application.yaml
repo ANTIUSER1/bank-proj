@@ -13,7 +13,7 @@ spring:
         simple:
           instances:
             bank-client-service:   # Мы не используем Service Discovery, поэтому перечислим хосты самостоятельно
-              - uri: http://192.168.2.200:8800
+              - uri: http://192.168.2.200:8080
 
 
     gateway:
