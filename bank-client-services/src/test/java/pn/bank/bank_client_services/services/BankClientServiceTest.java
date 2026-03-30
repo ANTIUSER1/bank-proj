@@ -32,8 +32,8 @@ class BankClientServiceTest {
     }
 
     @Test
-    void findById() {
-        Mockito.when(bankClientService.findById(1L)).thenReturn(Optional.of(bc));
-        Assertions.assertTrue(bankClientService.findById(1L).isPresent());
+    void findClientById() {
+        Mockito.when(bankClientService.findClientById(1L)).thenReturn(Optional.of(bc));
+        Assertions.assertTrue(bankClientService.findClientById(1L).isPresent());
     }
 }
