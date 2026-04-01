@@ -1,11 +1,12 @@
-package ru.yandex.practicum.mybankfront.controller.stub;
+package pn.bank.bank_ui_service.controller.stub;
 
 import jakarta.annotation.Nullable;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestParam;
-import ru.yandex.practicum.mybankfront.controller.dto.AccountDto;
-import ru.yandex.practicum.mybankfront.controller.dto.CashAction;
+import pn.bank.bank_ui_service.controller.dto.AccountDto;
+import pn.bank.bank_ui_service.controller.dto.CashAction;
+
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -16,7 +17,7 @@ import java.util.List;
  *
  * Только для тестовых целей, чтобы ознакомиться с работой фронта
  */
-@Deprecated
+//@Deprecated
 @Service
 public class AccountStub {
     private String name = "Иванов Иван";
