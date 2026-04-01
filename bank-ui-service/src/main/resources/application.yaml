@@ -5,3 +5,19 @@ server:
 spring:
   application:
     name: ui-service
+
+  config:
+    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
+#    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
+
+
+
+eureka:
+  instance:
+    hostname: 192.168.2.200
+
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    serviceUrl:
+      defaultZone: http://192.168.2.200:9090/eureka/
