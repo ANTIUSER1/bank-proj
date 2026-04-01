@@ -4,4 +4,4 @@ server:
 
 spring:
   application:
-    name: bank-ui-service
+    name: ui-service
