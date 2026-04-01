@@ -4,7 +4,7 @@ server:
 
 spring:
   application:
-    name: ui-service
+    name: bank-ui-service
 
   config:
     import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server

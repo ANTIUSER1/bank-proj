@@ -1,7 +1,7 @@
 
 spring:
   application:
-    name: ui-service
+    name: bank-ui-service
 
 
 
