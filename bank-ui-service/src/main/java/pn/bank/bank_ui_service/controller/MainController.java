@@ -6,10 +6,13 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import pn.bank.bank_ui_service.controller.dto.AccountInfoDTO;
 import pn.bank.bank_ui_service.controller.dto.CashAction;
 import pn.bank.bank_ui_service.controller.stub.AccountStub;
+import pn.bank.bank_ui_service.services.AccountService;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Контроллер main.html.
@@ -38,6 +41,8 @@ public class MainController {
     @Autowired
     private AccountStub accountStub;
 
+    @Autowired
+    private AccountService accountService;
     /**
      * GET /.
      * Редирект на GET /account
@@ -57,7 +62,14 @@ public class MainController {
     @GetMapping("/account")
     public String getAccount(Model model) {
         // TODO: Заменить на то, что описано в комментарии к методу
-        accountStub.fillModel(model, null, null);
+     // accountStub.fillModel(model, null, null);
+
+        model.addAttribute("name", "name");
+        model.addAttribute("birthdate", LocalDate.of(2001,1,1));
+        model.addAttribute("sum", 1000);
+        model.addAttribute("accounts", accountService.getAccountInfoDTOList());
+        model.addAttribute("errors", null);
+        model.addAttribute("info", "info");
 
         return "main";
     }
