@@ -1,5 +1,6 @@
 package pn.bank.bank_ui_service.controller;
 
+import jakarta.annotation.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,6 +14,7 @@ import pn.bank.bank_ui_service.services.AccountService;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 /**
  * Контроллер main.html.
@@ -62,16 +64,20 @@ public class MainController {
     @GetMapping("/account")
     public String getAccount(Model model) {
         // TODO: Заменить на то, что описано в комментарии к методу
-     // accountStub.fillModel(model, null, null);
+     fillModel(model, null, null);
 
-        model.addAttribute("name", "name");
-        model.addAttribute("birthdate", LocalDate.of(2001,1,1));
-        model.addAttribute("sum", 1000);
+        return "main";
+    }
+
+    private void fillModel(Model model, @Nullable List<String> errors, @Nullable String info) {
+
+        AccountInfoDTO adto=accountService.getAccountInfoDTOFixed() ;
+        model.addAttribute("name", adto.getFio());
+        model.addAttribute("num", adto.getNum());
+        model.addAttribute("sum", adto.getSum());
         model.addAttribute("accounts", accountService.getAccountInfoDTOList());
         model.addAttribute("errors", null);
         model.addAttribute("info", "info");
-
-        return "main";
     }
 
     /**
@@ -88,12 +94,11 @@ public class MainController {
     @PostMapping("/account")
     public String editAccount(
             Model model,
-            @RequestParam("name") String name,
-            @RequestParam("birthdate") LocalDate birthdate
+            @RequestParam("name") String name
     ) {
         // TODO: Заменить на то, что описано в комментарии к методу
-        accountStub.setNameAndBirthdate(name, birthdate);
-        accountStub.fillModel(model, null, null);
+        accountService.setName(name);
+     fillModel(model, null, null);
 
         return "main";
     }
@@ -116,7 +121,7 @@ public class MainController {
             @RequestParam("action") CashAction action
             ) {
         // TODO: Заменить на то, что описано в комментарии к методу
-        accountStub.editCash(model, value, action);
+        accountService.editCash(  value, action);
 
         return "main";
     }
@@ -136,11 +141,13 @@ public class MainController {
     public String transfer(
             Model model,
             @RequestParam("value") int value,
-            @RequestParam("login") String login
+            @RequestParam("to") long to,
+            @RequestParam("from") long from
     ) {
         // TODO: Заменить на то, что описано в комментарии к методу
-        accountStub.transfer(model, value, login);
-
-        return "main";
+        accountService.transfer( value, from , to);
+//fillModel();
+        //return "main";
+        return "redirect:/account";
     }
 }

@@ -5,10 +5,14 @@ import lombok.Data;
 import lombok.ToString;
 
 @Data
-@ToString
 @AllArgsConstructor
+@ToString
 public class AccountInfoDTO {
 
     private String login ;
     private String fio ;
+    private Integer sum;
+    private Long num;
+
+
 }
