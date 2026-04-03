@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'pn.bank'
-version = '0.0.1-ac'
+version = '1.0'
 
 java {
 	toolchain {
