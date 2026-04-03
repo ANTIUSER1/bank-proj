@@ -5,7 +5,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import pn.bank.bank_account_services.entities.Account;
+
+import pn.bank.bank_account_entity.data.Account;
 import pn.bank.bank_account_services.services.AccountService;
 
 import java.io.IOException;

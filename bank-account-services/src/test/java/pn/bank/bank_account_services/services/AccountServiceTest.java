@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import pn.bank.bank_account_services.entities.Account;
 
 import java.io.IOException;
 import java.util.ArrayList;

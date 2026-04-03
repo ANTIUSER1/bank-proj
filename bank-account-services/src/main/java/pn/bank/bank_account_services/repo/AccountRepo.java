@@ -4,7 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import pn.bank.bank_account_services.entities.Account;
+import pn.bank.bank_account_entity.data.Account;
 
 import java.util.List;
 

@@ -5,7 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import pn.bank.bank_account_services.entities.Account;
+import pn.bank.bank_account_entity.data.Account;
 import pn.bank.bank_account_services.repo.AccountRepo;
 
 import java.io.IOException;

@@ -10,14 +10,12 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
-import pn.bank.bank_account_services.entities.Account;
-import pn.bank.bank_account_services.repo.AccountRepo;
+import pn.bank.bank_account_entity.data.Account;
 import pn.bank.bank_account_services.services.AccountService;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(AccountRest.class)
