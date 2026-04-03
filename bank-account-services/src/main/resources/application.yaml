@@ -1,21 +1,25 @@
+service:
+  client-url: "http://192.168.2.200:8800"
+
 
 server:
-  port: 8081
+  port: 8801
 
 spring:
   application:
-    name: account
-  config:
-    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
-#    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
+    name: bank-account-services
 
 
-eureka:
-  instance:
-    hostname: 192.168.2.200
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  datasource:
+    platform: postgres
+    url: jdbc:postgresql://192.168.2.200:5432/yapract?currentSchema=bankac
+    username: postgres
+    password: 123
+    driverClassName: org.postgresql.Driver
 
-  client:
-    register-with-eureka: true
-    fetch-registry: true
-    serviceUrl:
-      defaultZone: http://192.168.2.200:9090/eureka/
+

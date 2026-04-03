@@ -2,6 +2,7 @@ package pn.bank.bank_client_services.rest;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,19 +22,19 @@ public class BankClientRest {
     private BankClientService bankClientService;
 
     @GetMapping( produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<BankClient> findAllClients() {
+    public List<BankClient> findById() {
         return bankClientService.findAll();
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public Optional<BankClient> clientById(@PathVariable("id") Long id) {
-        return bankClientService.findClientById(id);
+    public Optional<BankClient> getAllClients(@PathVariable("id") Long id) {
+        return bankClientService.findById(id);
     }
 
-//    @GetMapping(value = "create/{n}",  produces = MediaType.APPLICATION_JSON_VALUE)
-//    public List<BankClient> createClients(@PathVariable("n") int n) {
-//        return bankClientService.createBankClients(n);
-//    }
+    @GetMapping(value = "create/{n}",  produces = MediaType.APPLICATION_JSON_VALUE)
+    public List<BankClient> createClients(@PathVariable("n") int n) {
+        return bankClientService.createBankClients(n);
+    }
 
 
 }
