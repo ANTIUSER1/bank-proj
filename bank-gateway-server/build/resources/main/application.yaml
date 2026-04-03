@@ -1,0 +1,49 @@
+server:
+  port: 9900
+
+
+spring:
+  application:
+    name: bank-gateway-server
+
+  cloud:
+    discovery:
+      client:
+        simple:
+          instances:
+            bank-client-service:   # Мы не используем Service Discovery, поэтому перечислим хосты самостоятельно
+              - uri: http://192.168.2.200:8080
+            bank-account-service:   # Мы не используем Service Discovery, поэтому перечислим хосты самостоятельно
+              - uri: http://192.168.2.200:8081
+            bank-ui-service:   # Мы не используем Service Discovery, поэтому перечислим хосты самостоятельно
+              - uri: http://192.168.2.200:7070
+
+
+    gateway:
+      routes:
+        # CLIENT
+        - id: bank-client-service-route  # ID роута
+#          uri: http://192.168.2.200:8800  # URI микросервиса, на который следует перенаправлять запрос
+          uri: lb://bank-client-service  # URI микросервиса, на который следует перенаправлять запрос
+          predicates:
+            - Path=/client/** # URI поступающего в гейтвей запроса, которому матчится роут
+          filters:
+            - RewritePath=/client/?(?<segment>.*), /$\{segment} # фильтр, модифицирующий запрос к целевому сервису (убирается имя сервиса в начале)
+
+        # ACCOUNTS
+        - id: bank-account-service-route  # ID роута
+          #          uri: http://192.168.2.200:8800  # URI микросервиса, на который следует перенаправлять запрос
+          uri: lb://bank-account-service  # URI микросервиса, на который следует перенаправлять запрос
+          predicates:
+            - Path=/account/** # URI поступающего в гейтвей запроса, которому матчится роут
+          filters:
+            - RewritePath=/account/?(?<segment>.*), /$\{segment} # фильтр, модифицирующий запрос к целевому сервису (убирается имя сервиса в начале)
+
+        # UI
+        - id: bank-ui-service-route  # ID роута
+          #          uri: http://192.168.2.200:8800  # URI микросервиса, на который следует перенаправлять запрос
+          uri: lb://bank-ui-service  # URI микросервиса, на который следует перенаправлять запрос
+          predicates:
+            - Path=/ui/** # URI поступающего в гейтвей запроса, которому матчится роут
+          filters:
+            - RewritePath=/ui/?(?<segment>.*), /$\{segment} # фильтр, модифицирующий запрос к целевому сервису (убирается имя сервиса в начале)

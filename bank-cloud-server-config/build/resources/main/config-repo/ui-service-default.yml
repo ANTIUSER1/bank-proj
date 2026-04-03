@@ -1,0 +1,14 @@
+
+spring:
+  application:
+    name: bank-ui-service
+
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh,busrefresh,busshutdown
+
+

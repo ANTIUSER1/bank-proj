@@ -1,0 +1,27 @@
+
+spring:
+  application:
+    name: bank-client-services
+
+
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  datasource:
+    platform: postgres
+    url: jdbc:postgresql://192.168.2.200:5432/yapract?currentSchema=bankbc
+    username: postgres
+    password: 123
+    driverClassName: org.postgresql.Driver
+
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh,busrefresh,busshutdown
+
+
