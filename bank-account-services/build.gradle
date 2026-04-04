@@ -59,7 +59,6 @@ dependencies {
 
 
     implementation('pn.bank:bank-account-entity:1.0')
-    implementation 'org.springframework.boot:spring-boot-starter-webflux'
 
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     compileOnly 'org.projectlombok:lombok'
