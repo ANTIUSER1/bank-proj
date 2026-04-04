@@ -60,14 +60,14 @@ dependencies {
 
     implementation('pn.bank:bank-account-entity:1.0')
 
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    compileOnly 'org.projectlombok:lombok'
-    runtimeOnly 'org.postgresql:postgresql'
-    annotationProcessor 'org.projectlombok:lombok'
-    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
-//    testImplementation 'org.springframework.boot:spring-boot-starter-webflux-test'
-    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test:4.1.0-M3")
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+//    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+//    compileOnly 'org.projectlombok:lombok'
+//    runtimeOnly 'org.postgresql:postgresql'
+//    annotationProcessor 'org.projectlombok:lombok'
+//    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+////    testImplementation 'org.springframework.boot:spring-boot-starter-webflux-test'
+//    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test:4.1.0-M3")
+//    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 
