@@ -3,13 +3,14 @@ package pn.bank.bank_account_services.entities;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.ToString;
-import pn.bank.bank_account_entity.data.Account;
+import pn.bank.bank_account_entity.data.AccountEntity;
+
 
 @Data
 @Entity
 @ToString
 @Table(name = "accounts")
-public class AccountEntityImpl implements Account {
+public class AccountEntityImpl implements AccountEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
