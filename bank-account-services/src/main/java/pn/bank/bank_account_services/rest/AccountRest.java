@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import pn.bank.bank_account_entity.data.Account;
+import pn.bank.bank_account_services.entities.AccountImpl;
 import pn.bank.bank_account_services.services.AccountService;
 
 import java.io.IOException;
@@ -22,22 +23,22 @@ public class AccountRest {
 
 
     @GetMapping
-    public List<Account> findAll() {
+    public List<AccountImpl> findAll() {
         return accountService.findAll();
     }
 
     @GetMapping("/{id}")
-    public Optional<Account> findById(@PathVariable("id") Long id) {
+    public Optional<AccountImpl> findById(@PathVariable("id") Long id) {
         return accountService.findById(id);
     }
 
     @GetMapping("/client/{cid}")
-    public List<Account> findByClientId(@PathVariable("cid") Long cid) throws IOException, InterruptedException {
+    public List<AccountImpl> findByClientId(@PathVariable("cid") Long cid) throws IOException, InterruptedException {
         return accountService.findByClientId(cid);
     }
 
     @GetMapping("/transfer/{fromId}/{toId}/{summ}")
-    public List<Account> transferMoney(
+    public List<AccountImpl> transferMoney(
             @PathVariable("fromId") Long fromId,
             @PathVariable("toId") Long toId,
             @PathVariable("summ") Double summ) {
@@ -47,7 +48,7 @@ public class AccountRest {
 
     //************************************
     @GetMapping("/add/{cid}/{N}")
-    public List<Account> createAccountsForClient(
+    public List<AccountImpl> createAccountsForClient(
             @PathVariable("cid") Long cid,
             @PathVariable("N") int N) {
         return accountService.createAccountsForClient(cid, N);
