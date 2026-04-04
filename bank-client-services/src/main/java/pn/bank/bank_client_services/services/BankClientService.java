@@ -3,7 +3,8 @@ package pn.bank.bank_client_services.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import pn.bank.bank_client_services.entities.BankClient;
+
+import pn.bank.bank_client_services.entities.ClientEntity;
 import pn.bank.bank_client_services.repo.BankClientRepo;
 
 import java.util.ArrayList;
@@ -16,11 +17,11 @@ public class BankClientService {
     @Autowired
     private BankClientRepo bankClientRepo;
 
-    public List<BankClient> findAll() {
+    public List<ClientEntity> findAll() {
         return bankClientRepo.findAll();
     }
 
-    public Optional<BankClient> findClientById(Long id) {
+    public Optional<ClientEntity> findClientById(Long id) {
         return bankClientRepo.findById(id);
     }
 

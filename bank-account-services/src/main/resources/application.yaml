@@ -10,16 +10,13 @@ spring:
     name: bank-account-services
 
 
-  jpa:
-    database: POSTGRESQL
-    show-sql: true
-    hibernate:
-      ddl-auto: update
-  datasource:
-    platform: postgres
-    url: jdbc:postgresql://192.168.2.200:5432/yapract?currentSchema=bankac
-    username: postgres
-    password: 123
-    driverClassName: org.postgresql.Driver
+eureka:
+  instance:
+    hostname: 192.168.2.200
 
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    serviceUrl:
+      defaultZone: http://192.168.2.200:9090/eureka/
 
