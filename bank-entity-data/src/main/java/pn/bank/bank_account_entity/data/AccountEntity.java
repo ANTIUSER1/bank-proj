@@ -1,6 +1,6 @@
 package pn.bank.bank_account_entity.data;
 
-public interface Account {
+public interface AccountEntity {
 
     Long getId();
 
@@ -8,6 +8,6 @@ public interface Account {
 
     Double getMoney();
 
-    Account changeMoney(Double summ);
+    AccountEntity changeMoney(Double summ);
 
 }
