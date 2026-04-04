@@ -6,8 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import pn.bank.bank_client_services.entities.ClientEntity;
-import pn.bank.bank_client_services.entities.ClientEntity;
+import pn.bank.bank_client_services.entities.ClientEntityImpl;
 
 import java.util.ArrayList;
 import java.util.Optional;
@@ -19,11 +18,11 @@ class BankClientServiceTest {
     @MockitoBean
     private BankClientService bankClientService;
 
-    private ClientEntity bc;
+    private ClientEntityImpl bc;
 
     @BeforeEach
     void init() {
-        bc = new ClientEntity( "b", "p");
+        bc = new ClientEntityImpl( "b", "p");
     }
 
     @Test
