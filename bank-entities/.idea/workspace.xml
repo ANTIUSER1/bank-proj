@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="80573d64-e4a2-4cf3-96ce-bfcc2eca309c" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../bank-account-entity/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/../bank-account-entity/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../bank-account-entity/src/test/java/pn/bank/bank_account_entity/BankAccountEntityApplicationTests.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../bank-account-services/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/../bank-account-services/build.gradle" afterDir="false" />
-    </list>
+    <list default="true" id="80573d64-e4a2-4cf3-96ce-bfcc2eca309c" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -101,7 +97,7 @@
     "android.gradle.sync.needed": "true",
     "git-widget-placeholder": "develop-entities",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/DEVELOP/_yandex_projects/modules/09/b-bank/bank-proj/bank-account-services",
+    "last_opened_file_path": "C:/DEVELOP/_yandex_projects/modules/09/b-bank/bank-proj/bank-ui-service",
     "project.structure.last.edited": "Libraries",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
