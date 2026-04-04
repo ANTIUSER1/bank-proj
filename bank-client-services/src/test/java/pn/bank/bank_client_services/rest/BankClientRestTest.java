@@ -40,7 +40,7 @@ class BankClientRestTest {
 
     @Test
     void findById() throws Exception {
-        Mockito.when(bankClientService.findById(1L)).thenReturn(Optional.of(bc));
+        Mockito.when(bankClientService.findClientById(1L)).thenReturn(Optional.of(bc));
 
         mvc.perform(MockMvcRequestBuilders.get("/api/bc/2")
                         .contentType(MediaType.APPLICATION_JSON_VALUE))
