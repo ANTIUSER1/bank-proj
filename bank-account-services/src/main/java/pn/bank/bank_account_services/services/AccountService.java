@@ -5,8 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import pn.bank.bank_account_entity.data.Account;
-import pn.bank.bank_account_services.entities.AccountImpl;
+import pn.bank.bank_account_services.entities.AccountEntityImpl;
 import pn.bank.bank_account_services.repo.AccountRepo;
 
 import java.io.IOException;
@@ -35,22 +34,22 @@ public class AccountService {
         httpClient = HttpClient.newHttpClient();
     }
 
-    public List<AccountImpl> findAll() {
+    public List<AccountEntityImpl> findAll() {
         return accountRepo.findAll();
     }
 
-    public Optional<AccountImpl> findById(Long id) {
+    public Optional<AccountEntityImpl> findById(Long id) {
         return accountRepo.findById(id);
     }
 
     @Transactional
-    public List<AccountImpl> transferMoney(Long fromId, Long toId, Double summ) {
-        List<AccountImpl> res = new ArrayList<>();
-        Optional<AccountImpl> accFrom = this.findById(fromId);
-        Optional<AccountImpl> accTo = this.findById(toId);
+    public List<AccountEntityImpl> transferMoney(Long fromId, Long toId, Double summ) {
+        List<AccountEntityImpl> res = new ArrayList<>();
+        Optional<AccountEntityImpl> accFrom = this.findById(fromId);
+        Optional<AccountEntityImpl> accTo = this.findById(toId);
         if (accTo.isPresent() && accFrom.isPresent()) {
-            AccountImpl accountFrom = accFrom.get();
-            AccountImpl accountTo = accTo.get();
+            AccountEntityImpl accountFrom = accFrom.get();
+            AccountEntityImpl accountTo = accTo.get();
             accountFrom = accountFrom.changeMoney(-summ);
             accountTo = accountTo.changeMoney(summ);
             res.add(accountFrom);
@@ -60,7 +59,7 @@ public class AccountService {
         return res;
     }
 
-    public List<AccountImpl> findByClientId(Long cid) throws IOException, InterruptedException {
+    public List<AccountEntityImpl> findByClientId(Long cid) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(clientUrl + "/api/bc/" + cid))
                 .GET()
@@ -74,10 +73,10 @@ public class AccountService {
 
 
     //************************************
-    public List<AccountImpl> createAccountsForClient(Long cid, int N) {
-        List<AccountImpl> res = new ArrayList<>(N);
+    public List<AccountEntityImpl> createAccountsForClient(Long cid, int N) {
+        List<AccountEntityImpl> res = new ArrayList<>(N);
         for (int k = 0; k < N; k++) {
-            res.add(new AccountImpl(cid, 10_000_000 * Math.random()));
+            res.add(new AccountEntityImpl(cid, 10_000_000 * Math.random()));
         }
         return accountRepo.saveAll(res);
     }

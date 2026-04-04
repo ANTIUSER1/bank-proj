@@ -9,7 +9,7 @@ import pn.bank.bank_account_entity.data.Account;
 @Entity
 @ToString
 @Table(name = "accounts")
-public class AccountImpl implements Account {
+public class AccountEntityImpl implements Account {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -18,16 +18,16 @@ public class AccountImpl implements Account {
     private Long clientId;
     private Double money;
 
-    public AccountImpl() {
+    public AccountEntityImpl() {
         this.money = 0d;
     }
 
-    public AccountImpl(Long clientId, Double money) {
+    public AccountEntityImpl(Long clientId, Double money) {
         this.clientId = clientId;
         this.money = money;
     }
 
-    public AccountImpl changeMoney(Double summ) {
+    public AccountEntityImpl changeMoney(Double summ) {
         this.money += summ;
         return this;
     }
