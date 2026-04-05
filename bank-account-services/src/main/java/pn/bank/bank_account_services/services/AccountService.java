@@ -21,9 +21,9 @@ import java.util.Optional;
 public class AccountService {
 
     @Value("${service.client-url}")
-    String clientUrl;
+    private  String clientUrl;
 
-    HttpClient httpClient;
+    private  HttpClient httpClient;
 
 
     @Autowired
