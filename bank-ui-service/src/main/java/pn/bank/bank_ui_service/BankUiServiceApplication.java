@@ -8,8 +8,8 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 @EnableDiscoveryClient
 public class BankUiServiceApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(BankUiServiceApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(BankUiServiceApplication.class, args);
+    }
 
 }

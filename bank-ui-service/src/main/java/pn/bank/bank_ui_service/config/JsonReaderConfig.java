@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 public class JsonReaderConfig {
 
     @Bean
-    ObjectMapper objectMapper(){
+    ObjectMapper objectMapper() {
         return new ObjectMapper();
     }
 }

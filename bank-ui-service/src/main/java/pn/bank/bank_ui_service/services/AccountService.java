@@ -1,7 +1,6 @@
 package pn.bank.bank_ui_service.services;
 
 import org.springframework.stereotype.Service;
-import org.springframework.ui.Model;
 import pn.bank.bank_ui_service.controller.dto.AccountInfoDTO;
 import pn.bank.bank_ui_service.controller.dto.CashAction;
 
@@ -22,8 +21,8 @@ public class AccountService {
     }
 
     public AccountInfoDTO getAccountInfoDTOFixed() {
-       if(aidto==null)
-           aidto =getAccountInfoDTO("zaq", "ZXC--CC", 500_000, System.nanoTime());
+        if (aidto == null)
+            aidto = getAccountInfoDTO("zaq", "ZXC--CC", 500_000, System.nanoTime());
         return aidto;
     }
 
@@ -41,14 +40,14 @@ public class AccountService {
 //        System.out.println(" 1:  AI-DTO "+aidto);
     }
 
-    public void editCash( int value, CashAction action) {
+    public void editCash(int value, CashAction action) {
     }
 
-    public void transfer( int s, Long from, Long to) {
+    public void transfer(int s, Long from, Long to) {
         System.out.println(
-                " FROM "+from
-             +  "\n TO   "+from
-             +  "\n s    "+s
+                " FROM " + from
+                        + "\n TO   " + from
+                        + "\n s    " + s
         );
     }
 }

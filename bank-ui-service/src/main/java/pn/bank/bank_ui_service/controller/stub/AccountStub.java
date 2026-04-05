@@ -7,27 +7,25 @@ import org.springframework.web.bind.annotation.RequestParam;
 import pn.bank.bank_ui_service.controller.dto.AccountDto;
 import pn.bank.bank_ui_service.controller.dto.CashAction;
 
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 /**
  * Заглушка.
- *
+ * <p>
  * Только для тестовых целей, чтобы ознакомиться с работой фронта
  */
 //@Deprecated
 @Service
 public class AccountStub {
-    private String name = "Иванов Иван";
-    private LocalDate birthdate = LocalDate.of(2001, 1, 1);
-    private int sum = 100;
-
     private final List<AccountDto> accounts = List.of(
             new AccountDto("petrov", "Петров Петр"),
             new AccountDto("sidorov", "Сидоров Сидор")
     );
+    private String name = "Иванов Иван";
+    private LocalDate birthdate = LocalDate.of(2001, 1, 1);
+    private int sum = 100;
 
     public String getByLogin(String login) {
         return accounts.stream()

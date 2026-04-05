@@ -30,8 +30,8 @@ public class DataRetrieveRest {
     @Value("${account.url}")
     private String accountURL;
 
-@Autowired
-private ObjectMapper objectMapper;
+    @Autowired
+    private ObjectMapper objectMapper;
 
 
     private HttpClient httpClient;
@@ -44,79 +44,92 @@ private ObjectMapper objectMapper;
 
 
     @GetMapping("/c")
-    public String getClientData() throws IOException, InterruptedException {
-        String client=" DATA from :  "+clientURL;
+    public List<ClientData> getClientData() throws IOException, InterruptedException {
+        String client = " DATA from :  " + clientURL;
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(clientURL ))
+                .uri(URI.create(clientURL))
                 .GET()
                 .build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-       List<ClientData> cd=objectMapper.readValue(response.body(),
-               new TypeReference<List<ClientData>>(){});
-
-        System.out.println( cd );
-        return client
-                +"<br /> "
-                +response
-                +"<br /> "
-                +response.body();
+        List<ClientData> cd = objectMapper.readValue(response.body(),
+                new TypeReference<List<ClientData>>() {
+                });
+        for (ClientData c : cd) {
+            c = addAccountData(c);
+        }
+        return cd;
     }
+
     @GetMapping("/c/{login}")
     public ClientData getClientDataByLogin(@PathVariable("login") String login) throws IOException, InterruptedException {
-        String client=" DATA from :  "+clientURL;
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(clientURL ))
+                .uri(URI.create(clientURL))
                 .GET()
                 .build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-        List<ClientData> cd=objectMapper.readValue(response.body(),
-                new TypeReference<List<ClientData>>(){});
+        List<ClientData> cd = objectMapper.readValue(response.body(),
+                new TypeReference<List<ClientData>>() {
+                });
+        System.out.println(cd);
 
-        System.out.println( cd );
-
-        List<ClientData> res= cd.stream()
-                .filter( c->c.getLogin().equals(login)).collect(Collectors.toList());
-        if(res.isEmpty() || res.size()!=1)
-        {
+        List<ClientData> res = cd.stream()
+                .filter(c -> c.getLogin().equals(login)).collect(Collectors.toList());
+        if (res.isEmpty() || res.size() != 1) {
             return null;
         }
+        ClientData client = res.get(0);
+        return addAccountData(client);
 
-        return res.get(0);
+    }
+
+    private ClientData addAccountData(ClientData client) throws IOException, InterruptedException {
+        long cid = client.getId();
+        System.out.println("       ---------CID " + cid);
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(accountURL + "/client/" + client.getId()))
+                .GET()
+                .build();
+        HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+        List<AccountData> accountDataList =
+                objectMapper.readValue(response.body(),
+                        new TypeReference<List<AccountData>>() {
+                        });
+        client.setAccountDataList(accountDataList);
+        return client;
     }
 
 
     @GetMapping("/a-list/{login}")
     public List<AccountData> getAccountsOfClientDataByLogin(@PathVariable("login") String login) throws IOException, InterruptedException {
 
-         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(clientURL ))
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(clientURL))
                 .GET()
                 .build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-        List<ClientData> cd=objectMapper.readValue(response.body(),
-                new TypeReference<List<ClientData>>(){});
-
-        System.out.println( cd );
-
-        List<ClientData> res= cd.stream()
-                .filter( c->c.getLogin().equals(login)).collect(Collectors.toList());
-        if(res.isEmpty() || res.size()!=1)
-        {
+        List<ClientData> cd = objectMapper.readValue(response.body(),
+                new TypeReference<List<ClientData>>() {
+                });
+        List<ClientData> res = cd.stream()
+                .filter(c -> c.getLogin().equals(login)).collect(Collectors.toList());
+        if (res.isEmpty() || res.size() != 1) {
             return null;
         }
-        long cid=res.get(0).getId();
-System.out.println("       ---------CID "+cid);
-         request = HttpRequest.newBuilder()
-                .uri(URI.create(accountURL+"/client/"+cid ))
+        long cid = res.get(0).getId();
+        System.out.println("       ---------CID " + cid);
+        request = HttpRequest.newBuilder()
+                .uri(URI.create(accountURL + "/client/" + cid))
                 .GET()
                 .build();
-       response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-          List<AccountData> result=objectMapper.readValue(response.body(),
-                new TypeReference<List<AccountData>>(){});
-        System.out.println("---     ---------RESPONCE: "+response.body());
-        System.out.println("---     ---------RESULT: "+result);
-
+        response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+        List<AccountData> result = objectMapper.readValue(response.body(),
+                new TypeReference<List<AccountData>>() {
+                });
+        System.out.println("---     ---------RESPONCE: " + response.body());
+        System.out.println("---     ---------RESULT: " + result);
 
         return result;
     }
+
+
 }

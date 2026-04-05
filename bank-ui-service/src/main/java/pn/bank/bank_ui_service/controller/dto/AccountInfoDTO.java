@@ -9,8 +9,8 @@ import lombok.ToString;
 @ToString
 public class AccountInfoDTO {
 
-    private String login ;
-    private String fio ;
+    private String login;
+    private String fio;
     private Integer sum;
     private Long num;
 

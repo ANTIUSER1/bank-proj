@@ -12,29 +12,27 @@ import pn.bank.bank_ui_service.controller.dto.CashAction;
 import pn.bank.bank_ui_service.controller.stub.AccountStub;
 import pn.bank.bank_ui_service.services.AccountService;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 /**
  * Контроллер main.html.
- *
+ * <p>
  * Используемая модель для main.html:
- *      model.addAttribute("name", name);
- *      model.addAttribute("birthdate", birthdate.format(DateTimeFormatter.ISO_DATE));
- *      model.addAttribute("sum", sum);
- *      model.addAttribute("accounts", accounts);
- *      model.addAttribute("errors", errors);
- *      model.addAttribute("info", info);
- *
+ * model.addAttribute("name", name);
+ * model.addAttribute("birthdate", birthdate.format(DateTimeFormatter.ISO_DATE));
+ * model.addAttribute("sum", sum);
+ * model.addAttribute("accounts", accounts);
+ * model.addAttribute("errors", errors);
+ * model.addAttribute("info", info);
+ * <p>
  * Поля модели:
- *      name - Фамилия Имя текущего пользователя, String (обязательное)
- *      birthdate - дата рождения текущего пользователя, String в формате 'YYYY-MM-DD' (обязательное)
- *      sum - сумма на счету текущего пользователя, Integer (обязательное)
- *      accounts - список аккаунтов, которым можно перевести деньги, List<AccountDto> (обязательное)
- *      errors - список ошибок после выполнения действий, List<String> (не обязательное)
- *      info - строка успешности после выполнения действия, String (не обязательное)
- *
+ * name - Фамилия Имя текущего пользователя, String (обязательное)
+ * birthdate - дата рождения текущего пользователя, String в формате 'YYYY-MM-DD' (обязательное)
+ * sum - сумма на счету текущего пользователя, Integer (обязательное)
+ * accounts - список аккаунтов, которым можно перевести деньги, List<AccountDto> (обязательное)
+ * errors - список ошибок после выполнения действий, List<String> (не обязательное)
+ * info - строка успешности после выполнения действия, String (не обязательное)
+ * <p>
  * С примерами использования можно ознакомиться в тестовом классе заглушке AccountStub
  */
 @Controller
@@ -45,6 +43,7 @@ public class MainController {
 
     @Autowired
     private AccountService accountService;
+
     /**
      * GET /.
      * Редирект на GET /account
@@ -64,14 +63,14 @@ public class MainController {
     @GetMapping("/account")
     public String getAccount(Model model) {
         // TODO: Заменить на то, что описано в комментарии к методу
-     fillModel(model, null, null);
+        fillModel(model, null, null);
 
         return "main";
     }
 
     private void fillModel(Model model, @Nullable List<String> errors, @Nullable String info) {
 
-        AccountInfoDTO adto=accountService.getAccountInfoDTOFixed() ;
+        AccountInfoDTO adto = accountService.getAccountInfoDTOFixed();
         model.addAttribute("name", adto.getFio());
         model.addAttribute("num", adto.getNum());
         model.addAttribute("sum", adto.getSum());
@@ -86,7 +85,7 @@ public class MainController {
      * 1. Сходить в сервис accounts через Gateway API для изменения данных текущего пользователя по REST
      * 2. Заполнить модель main.html полученными из ответа данными
      * 3. Текущего пользователя можно получить из контекста Security
-     *
+     * <p>
      * Изменяемые данные:
      * 1. name - Фамилия Имя
      * 2. birthdate - дата рождения в формате YYYY-DD-MM
@@ -98,7 +97,7 @@ public class MainController {
     ) {
         // TODO: Заменить на то, что описано в комментарии к методу
         accountService.setName(name);
-     fillModel(model, null, null);
+        fillModel(model, null, null);
 
         return "main";
     }
@@ -109,7 +108,7 @@ public class MainController {
      * 1. Сходить в сервис cash через Gateway API для снятия/пополнения счета текущего аккаунта по REST
      * 2. Заполнить модель main.html полученными из ответа данными
      * 3. Текущего пользователя можно получить из контекста Security
-     *
+     * <p>
      * Параметры:
      * 1. value - сумма списания
      * 2. action - GET (снять), PUT (пополнить)
@@ -119,9 +118,9 @@ public class MainController {
             Model model,
             @RequestParam("value") int value,
             @RequestParam("action") CashAction action
-            ) {
+    ) {
         // TODO: Заменить на то, что описано в комментарии к методу
-        accountService.editCash(  value, action);
+        accountService.editCash(value, action);
 
         return "main";
     }
@@ -132,7 +131,7 @@ public class MainController {
      * 1. Сходить в сервис accounts через Gateway API для перевода со счета текущего аккаунта на счет другого аккаунта по REST
      * 2. Заполнить модель main.html полученными из ответа данными
      * 3. Текущего пользователя можно получить из контекста Security
-     *
+     * <p>
      * Параметры:
      * 1. value - сумма списания
      * 2. login - логин пользователя получателя
@@ -145,7 +144,7 @@ public class MainController {
             @RequestParam("from") long from
     ) {
         // TODO: Заменить на то, что описано в комментарии к методу
-        accountService.transfer( value, from , to);
+        accountService.transfer(value, from, to);
 //fillModel();
         //return "main";
         return "redirect:/account";
