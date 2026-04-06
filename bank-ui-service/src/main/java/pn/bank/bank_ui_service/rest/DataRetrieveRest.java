@@ -29,7 +29,6 @@ public class DataRetrieveRest {
     @Autowired
     private FullDataConverterService dataConverterService;
 
-
     @GetMapping("/c")
     public List<ClientData> getClientData() throws IOException, InterruptedException {
         return dataConverterService.getClientData();
