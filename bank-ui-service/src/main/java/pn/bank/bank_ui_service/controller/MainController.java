@@ -7,8 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import pn.bank.bank_ui_service.controller.dto.AccountInfoDTO;
-import pn.bank.bank_ui_service.controller.dto.CashAction;
+import pn.bank.bank_ui_service.controller.dto.CashActionType;
 import pn.bank.bank_ui_service.controller.dto.ClientData;
 import pn.bank.bank_ui_service.controller.stub.AccountStub;
 import pn.bank.bank_ui_service.services.AccountService;
@@ -93,7 +92,6 @@ public class MainController {
             @RequestParam("name") String name
     ) throws IOException, InterruptedException {
         // TODO: Заменить на то, что описано в комментарии к методу
-        accountService.setName(name);
         fillModel(model, null, null);
 
         return "main";
@@ -113,13 +111,15 @@ public class MainController {
     @PostMapping("/cash")
     public String editCash(
             Model model,
-            @RequestParam("value") int value,
-            @RequestParam("action") CashAction action
-    ) {
-        // TODO: Заменить на то, что описано в комментарии к методу
-        accountService.editCash(value, action);
+            @RequestParam("value") double value,
+            @RequestParam("idv")long id,
+            @RequestParam("action") CashActionType action
 
-        return "main";
+    ) throws IOException, InterruptedException {
+        // TODO: Заменить на то, что описано в комментарии к методу
+        accountService.editCash(id, value , action);
+
+        return "redirect:/account";
     }
 
     /**
@@ -139,7 +139,7 @@ public class MainController {
             @RequestParam("value") int value,
             @RequestParam("to") long to,
             @RequestParam("from") long from
-    ) {
+    ) throws IOException, InterruptedException {
         // TODO: Заменить на то, что описано в комментарии к методу
         accountService.transfer(value, from, to);
 //fillModel();

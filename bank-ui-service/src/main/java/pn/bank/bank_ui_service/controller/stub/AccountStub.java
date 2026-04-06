@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestParam;
 import pn.bank.bank_ui_service.controller.dto.AccountDto;
-import pn.bank.bank_ui_service.controller.dto.CashAction;
+import pn.bank.bank_ui_service.controller.dto.CashActionType;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -40,13 +40,13 @@ public class AccountStub {
         this.birthdate = birthdate;
     }
 
-    public void editCash(Model model, int value, CashAction action) {
-        if (action == CashAction.GET && sum < value) {
-            fillModel(model, List.of("Недостаточно средств на счету"), null);
-        } else {
-            sum = action == CashAction.GET ? sum - value : sum + value;
-            fillModel(model, null, action == CashAction.GET ? "Снято %d руб".formatted(value) : "Положено %d руб".formatted(value));
-        }
+    public void editCash(Model model, int value, CashActionType action) {
+//        if (action == CashActionType.REMOVE && sum < value) {
+//            fillModel(model, List.of("Недостаточно средств на счету"), null);
+//        } else {
+//            sum = action == CashActionType.GET ? sum - value : sum + value;
+//            fillModel(model, null, action == CashActionType.GET ? "Снято %d руб".formatted(value) : "Положено %d руб".formatted(value));
+//        }
     }
 
     public String transfer(Model model, @RequestParam("value") int value, @RequestParam("login") String login) {

@@ -59,13 +59,14 @@
                             <h6>
                                 <label for="cash_value">Сумма, руб.</label>
                             </h6>
+                            <input id="id" name="idv" th:value="${num}">
                             <input class="form-control"
                                    id="cash_value"
-                                   name="value" placeholder="SUMMA 100"
+                                   name="value" placeholder="-SUMMA 100"
                                    required type="number">
                         </div>
-                        <button class="btn btn-secondary" name="action" type="submit" value="PUT">Положить</button>
-                        <button class="btn btn-secondary" name="action" type="submit" value="GET">Снять</button>
+                        <button class="btn btn-secondary" name="action" type="submit" value="ADD">Положить</button>
+                        <button class="btn btn-secondary" name="action" type="submit" value="REMOVE">Снять</button>
                     </form>
                 </div>
             </div>

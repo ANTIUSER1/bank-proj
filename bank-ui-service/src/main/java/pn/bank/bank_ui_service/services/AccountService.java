@@ -1,13 +1,27 @@
 package pn.bank.bank_ui_service.services;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import pn.bank.bank_ui_service.controller.dto.AccountInfoDTO;
-import pn.bank.bank_ui_service.controller.dto.CashAction;
+import pn.bank.bank_ui_service.controller.dto.CashActionType;
 
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.util.List;
 
 @Service
 public class AccountService {
+
+    @Value("${account.url}")
+    private String accountURL;
+
+    @Autowired
+    private HttpClient httpClient;
+
 
     private AccountInfoDTO aidto;
 
@@ -34,20 +48,31 @@ public class AccountService {
     }
 
 
-    public void setName(String name) {
-//        System.out.println(" 0:  AI-DTO "+aidto);
-//        aidto.setFio(name);
-//        System.out.println(" 1:  AI-DTO "+aidto);
+
+    public void editCash(Long id, Double sum, CashActionType cat) throws IOException, InterruptedException {
+   System.out.println(" EDIT CASH:   SUM "+sum+"   ; ID   "+id);
+
+       if(cat.equals(CashActionType.REMOVE))sum=-sum;
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(accountURL+"/add-money/"+id+"/"+sum))
+                .GET()
+                .build();
+        HttpResponse<String> response =   httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
     }
 
-    public void editCash(int value, CashAction action) {
-    }
-
-    public void transfer(int s, Long from, Long to) {
+    public void transfer(double s, Long from, Long to) throws IOException, InterruptedException {
         System.out.println(
                 " FROM " + from
                         + "\n TO   " + from
                         + "\n s    " + s
         );
+        //   "/transfer/{fromId}/{toId}/{summ}"
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(accountURL+"/transfer/"+from+"/"+to+"/"+s))
+                .GET()
+                .build();
+        HttpResponse<String> response =   httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
     }
 }

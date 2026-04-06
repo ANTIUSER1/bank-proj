@@ -26,6 +26,13 @@ public class AccountRest {
         return accountService.findAll();
     }
 
+    @GetMapping("/add-money/{id}/{money}")
+    public Optional<AccountEntityImpl> addMoneyToId(
+            @PathVariable("id") Long id,
+            @PathVariable("money") Double money) throws Exception {
+        return accountService.addMoney(id, money);
+    }
+
     @GetMapping("/{id}")
     public Optional<AccountEntityImpl> findById(@PathVariable("id") Long id) {
         return accountService.findById(id);
@@ -43,6 +50,8 @@ public class AccountRest {
             @PathVariable("summ") Double summ) {
         return accountService.transferMoney(fromId, toId, summ);
     }
+
+
 
 
     //************************************

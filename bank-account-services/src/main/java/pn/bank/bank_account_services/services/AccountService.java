@@ -71,6 +71,16 @@ public class AccountService {
         return new ArrayList<>();
     }
 
+    public Optional<AccountEntityImpl> addMoney(Long id, Double money) throws Exception {
+        Optional<AccountEntityImpl> accountEntityOptional=accountRepo.findById(id);
+        if(accountEntityOptional.isPresent()){
+            AccountEntityImpl account=accountEntityOptional.get();
+            account=account.changeMoney(money);
+            return Optional.of( accountRepo.save(account) );
+        }
+       throw new Exception("There is no Account of "+id);
+
+    }
 
     //************************************
     public List<AccountEntityImpl> createAccountsForClient(Long cid, int N) {
@@ -80,6 +90,7 @@ public class AccountService {
         }
         return accountRepo.saveAll(res);
     }
+
 //************************************
 
 }
