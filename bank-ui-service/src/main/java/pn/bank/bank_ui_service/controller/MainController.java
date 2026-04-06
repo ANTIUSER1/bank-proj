@@ -9,9 +9,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import pn.bank.bank_ui_service.controller.dto.AccountInfoDTO;
 import pn.bank.bank_ui_service.controller.dto.CashAction;
+import pn.bank.bank_ui_service.controller.dto.ClientData;
 import pn.bank.bank_ui_service.controller.stub.AccountStub;
 import pn.bank.bank_ui_service.services.AccountService;
+import pn.bank.bank_ui_service.services.FullDataConverterService;
 
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -44,6 +47,9 @@ public class MainController {
     @Autowired
     private AccountService accountService;
 
+    @Autowired
+    private FullDataConverterService dataConverterService;
+
     /**
      * GET /.
      * Редирект на GET /account
@@ -61,15 +67,25 @@ public class MainController {
      * 3. Текущего пользователя можно получить из контекста Security
      */
     @GetMapping("/account")
-    public String getAccount(Model model) {
+    public String getAccount(Model model) throws IOException, InterruptedException {
         // TODO: Заменить на то, что описано в комментарии к методу
         fillModel(model, null, null);
 
         return "main";
     }
 
-    private void fillModel(Model model, @Nullable List<String> errors, @Nullable String info) {
+    private void fillModel(Model model, @Nullable List<String> errors, @Nullable String info) throws IOException, InterruptedException {
+String login = "bc-35982";
+        ClientData clientData=dataConverterService.getClientDataByLogin(login);
+        dataConverterService.addAccountData(clientData);   model.addAttribute("name", clientData.getLogin());
 
+        if(!clientData.getAccountDataList().isEmpty()) {
+            model.addAttribute("num", clientData.getAccountDataList().get(0).getId());
+            model.addAttribute("sum", clientData.getAccountDataList().get(0).getMoney());
+            model.addAttribute("accounts", accountService.getAccountInfoDTOList());
+//            model.addAttribute("accounts", accountService.getAccountInfoDTOList());
+        }
+        /*
         AccountInfoDTO adto = accountService.getAccountInfoDTOFixed();
         model.addAttribute("name", adto.getFio());
         model.addAttribute("num", adto.getNum());
@@ -77,6 +93,8 @@ public class MainController {
         model.addAttribute("accounts", accountService.getAccountInfoDTOList());
         model.addAttribute("errors", null);
         model.addAttribute("info", "info");
+
+         */
     }
 
     /**
@@ -94,7 +112,7 @@ public class MainController {
     public String editAccount(
             Model model,
             @RequestParam("name") String name
-    ) {
+    ) throws IOException, InterruptedException {
         // TODO: Заменить на то, что описано в комментарии к методу
         accountService.setName(name);
         fillModel(model, null, null);

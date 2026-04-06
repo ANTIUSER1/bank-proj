@@ -66,6 +66,7 @@ public class FullDataConverterService {
         return res.get(0);
 
     }
+
     public List<AccountData> getAccountsOfClientDataByLogin(  String login) throws IOException, InterruptedException {
 
         HttpRequest request = HttpRequest.newBuilder()
@@ -96,7 +97,6 @@ public class FullDataConverterService {
 
         return result;
     }
-
 
     public ClientData addAccountData(ClientData client) throws IOException, InterruptedException {
         long cid = client.getId();
