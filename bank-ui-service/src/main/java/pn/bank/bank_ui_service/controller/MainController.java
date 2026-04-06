@@ -87,8 +87,7 @@ String login = "bc-35982";
 
             model.addAttribute("accounts",
                     dataConverterService.accInfoData(fullAccountList) );
-//            model.addAttribute("accounts", accountService.getAccountInfoDTOList());
-        }
+       }
         /*
         AccountInfoDTO adto = accountService.getAccountInfoDTOFixed();
         model.addAttribute("name", adto.getFio());
