@@ -11,7 +11,7 @@ public class AccountInfoDTO {
 
     private String login;
     private String fio;
-    private Integer sum;
+    private Double sum;
     private Long num;
 
 

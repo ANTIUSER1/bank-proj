@@ -16,7 +16,7 @@ public class AccountService {
     }
 
     public AccountInfoDTO getAccountInfoDTO(String login, String fio, int s, long num) {
-        aidto = new AccountInfoDTO(login, fio, s, num);
+        aidto = new AccountInfoDTO(login, fio, s*Math.random(), num);
         return aidto;
     }
 

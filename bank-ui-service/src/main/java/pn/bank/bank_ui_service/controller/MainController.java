@@ -82,7 +82,11 @@ String login = "bc-35982";
         if(!clientData.getAccountDataList().isEmpty()) {
             model.addAttribute("num", clientData.getAccountDataList().get(0).getId());
             model.addAttribute("sum", clientData.getAccountDataList().get(0).getMoney());
-            model.addAttribute("accounts", accountService.getAccountInfoDTOList());
+            List<ClientData> fullAccountList=
+                    dataConverterService.getClientData();
+
+            model.addAttribute("accounts",
+                    dataConverterService.accInfoData(fullAccountList) );
 //            model.addAttribute("accounts", accountService.getAccountInfoDTOList());
         }
         /*

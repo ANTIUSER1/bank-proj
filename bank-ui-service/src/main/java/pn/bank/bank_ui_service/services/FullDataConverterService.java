@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 import pn.bank.bank_ui_service.controller.dto.AccountData;
+import pn.bank.bank_ui_service.controller.dto.AccountInfoDTO;
 import pn.bank.bank_ui_service.controller.dto.ClientData;
 
 import java.io.IOException;
@@ -14,6 +15,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -32,6 +34,7 @@ public class FullDataConverterService {
 
     @Autowired
     private HttpClient httpClient;
+
     public List<ClientData> getClientData() throws IOException, InterruptedException {
         String client = " DATA from :  " + clientURL;
         HttpRequest request = HttpRequest.newBuilder()
@@ -46,6 +49,19 @@ public class FullDataConverterService {
             c = addAccountData(c);
         }
         return cd;
+    }
+
+    public List<AccountInfoDTO> accInfoData( List<ClientData>  cdl){
+        List<AccountInfoDTO> result=new ArrayList<>();
+       for(ClientData cd:cdl){
+           for(AccountData ad: cd.getAccountDataList()){
+           AccountInfoDTO aid=       new AccountInfoDTO(
+                           cd.getLogin(),
+                           cd.getLogin(),ad.getMoney(), ad.getId());
+           result.add(aid);
+       }}
+
+        return result;
     }
     public ClientData getClientDataByLogin( String login) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
