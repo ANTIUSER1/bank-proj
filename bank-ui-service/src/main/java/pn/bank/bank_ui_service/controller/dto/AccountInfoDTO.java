@@ -7,7 +7,7 @@ import lombok.ToString;
 @Data
 @AllArgsConstructor
 @ToString
-public class AccountInfoDTO {
+public class AccountInfoDTO implements Comparable<AccountInfoDTO>{
 
     private String login;
     private String fio;
@@ -15,4 +15,8 @@ public class AccountInfoDTO {
     private Long num;
 
 
+    @Override
+    public int compareTo(AccountInfoDTO o) {
+        return (int) (this.num-o.num);
+    }
 }

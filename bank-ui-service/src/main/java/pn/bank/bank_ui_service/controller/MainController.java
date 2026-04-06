@@ -16,6 +16,7 @@ import pn.bank.bank_ui_service.services.FullDataConverterService;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Контроллер main.html.
@@ -82,12 +83,15 @@ String login = "bc-35982";
         if(!clientData.getAccountDataList().isEmpty()) {
             model.addAttribute("num", clientData.getAccountDataList().get(0).getId());
             model.addAttribute("sum", clientData.getAccountDataList().get(0).getMoney());
-            List<ClientData> fullAccountList=
+            Set<ClientData> fullAccountList=
                     dataConverterService.getClientData();
 
             model.addAttribute("accounts",
                     dataConverterService.accInfoData(fullAccountList) );
        }
+        model.addAttribute("errors", null);
+        model.addAttribute("info", "info");
+
         /*
         AccountInfoDTO adto = accountService.getAccountInfoDTOFixed();
         model.addAttribute("name", adto.getFio());

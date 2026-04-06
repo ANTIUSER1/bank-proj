@@ -17,6 +17,8 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 @Service
@@ -35,7 +37,7 @@ public class FullDataConverterService {
     @Autowired
     private HttpClient httpClient;
 
-    public List<ClientData> getClientData() throws IOException, InterruptedException {
+    public Set<ClientData> getClientData() throws IOException, InterruptedException {
         String client = " DATA from :  " + clientURL;
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(clientURL))
@@ -48,20 +50,20 @@ public class FullDataConverterService {
         for (ClientData c : cd) {
             c = addAccountData(c);
         }
-        return cd;
+        return new TreeSet<>(cd);
     }
 
-    public List<AccountInfoDTO> accInfoData( List<ClientData>  cdl){
+    public Set<AccountInfoDTO> accInfoData( Set<ClientData>  cdl){
+        Set<ClientData> cdls=new TreeSet<>(cdl);
         List<AccountInfoDTO> result=new ArrayList<>();
-       for(ClientData cd:cdl){
+       for(ClientData cd:cdls){
            for(AccountData ad: cd.getAccountDataList()){
            AccountInfoDTO aid=       new AccountInfoDTO(
                            cd.getLogin(),
                            cd.getLogin(),ad.getMoney(), ad.getId());
            result.add(aid);
        }}
-
-        return result;
+        return new TreeSet<>(result);
     }
     public ClientData getClientDataByLogin( String login) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()

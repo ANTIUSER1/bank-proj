@@ -10,7 +10,7 @@ import java.util.List;
 
 @Data
 @ToString
-public class ClientData implements ClientEntity {
+public class ClientData implements ClientEntity, Comparable<ClientData> {
     private Long id;
 
     private String login;
@@ -19,5 +19,10 @@ public class ClientData implements ClientEntity {
 
     public ClientData() {
         accountDataList = new ArrayList<>();
+    }
+
+    @Override
+    public int compareTo(ClientData o) {
+        return (int) (this.getId()-o.getId());
     }
 }

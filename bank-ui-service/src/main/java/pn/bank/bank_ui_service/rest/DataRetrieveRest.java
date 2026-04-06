@@ -19,6 +19,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @RestController
@@ -30,7 +31,7 @@ public class DataRetrieveRest {
     private FullDataConverterService dataConverterService;
 
     @GetMapping("/c")
-    public List<ClientData> getClientData() throws IOException, InterruptedException {
+    public Set<ClientData> getClientData() throws IOException, InterruptedException {
         return dataConverterService.getClientData();
     }
 
