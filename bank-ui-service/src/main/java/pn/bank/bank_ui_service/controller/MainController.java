@@ -75,34 +75,6 @@ public class MainController {
         return "main";
     }
 
-    private void fillModel(Model model, @Nullable List<String> errors, @Nullable String info) throws IOException, InterruptedException {
-String login = "bc-35982";
-        ClientData clientData=dataConverterService.getClientDataByLogin(login);
-        dataConverterService.addAccountData(clientData);   model.addAttribute("name", clientData.getLogin());
-
-        if(!clientData.getAccountDataList().isEmpty()) {
-            model.addAttribute("num", clientData.getAccountDataList().get(0).getId());
-            model.addAttribute("sum", clientData.getAccountDataList().get(0).getMoney());
-            Set<ClientData> fullAccountList=
-                    dataConverterService.getClientData();
-
-            model.addAttribute("accounts",
-                    dataConverterService.accInfoData(fullAccountList) );
-       }
-        model.addAttribute("errors", null);
-        model.addAttribute("info", "info");
-
-        /*
-        AccountInfoDTO adto = accountService.getAccountInfoDTOFixed();
-        model.addAttribute("name", adto.getFio());
-        model.addAttribute("num", adto.getNum());
-        model.addAttribute("sum", adto.getSum());
-        model.addAttribute("accounts", accountService.getAccountInfoDTOList());
-        model.addAttribute("errors", null);
-        model.addAttribute("info", "info");
-
-         */
-    }
 
     /**
      * POST /account.
@@ -173,5 +145,36 @@ String login = "bc-35982";
 //fillModel();
         //return "main";
         return "redirect:/account";
+    }
+
+
+
+    private void fillModel(Model model, @Nullable List<String> errors, @Nullable String info) throws IOException, InterruptedException {
+        String login = "bc-35982";
+        ClientData clientData=dataConverterService.getClientDataByLogin(login);
+        dataConverterService.addAccountData(clientData);   model.addAttribute("name", clientData.getLogin());
+
+        if(!clientData.getAccountDataList().isEmpty()) {
+            model.addAttribute("num", clientData.getAccountDataList().get(0).getId());
+            model.addAttribute("sum", clientData.getAccountDataList().get(0).getMoney());
+            Set<ClientData> fullAccountList=
+                    dataConverterService.getClientData();
+
+            model.addAttribute("accounts",
+                    dataConverterService.accInfoData(fullAccountList) );
+        }
+        model.addAttribute("errors", null);
+        model.addAttribute("info", "info");
+
+        /*
+        AccountInfoDTO adto = accountService.getAccountInfoDTOFixed();
+        model.addAttribute("name", adto.getFio());
+        model.addAttribute("num", adto.getNum());
+        model.addAttribute("sum", adto.getSum());
+        model.addAttribute("accounts", accountService.getAccountInfoDTOList());
+        model.addAttribute("errors", null);
+        model.addAttribute("info", "info");
+
+         */
     }
 }
