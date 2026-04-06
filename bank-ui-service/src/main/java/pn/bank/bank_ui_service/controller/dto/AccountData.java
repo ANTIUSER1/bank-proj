@@ -19,6 +19,6 @@ public class AccountData implements AccountEntity, Comparable<AccountData> {
 
     @Override
     public int compareTo(AccountData o) {
-        return (int) (this.getId()-o.getId());
+        return (int) (this.getId() - o.getId());
     }
 }

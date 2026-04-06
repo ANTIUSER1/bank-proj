@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import pn.bank.bank_ui_service.controller.dto.AccountInfoDTO;
 import pn.bank.bank_ui_service.controller.dto.CashActionType;
 import pn.bank.bank_ui_service.controller.dto.ClientData;
 import pn.bank.bank_ui_service.controller.stub.AccountStub;
@@ -14,6 +15,7 @@ import pn.bank.bank_ui_service.services.AccountService;
 import pn.bank.bank_ui_service.services.FullDataConverterService;
 
 import java.io.IOException;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -112,12 +114,12 @@ public class MainController {
     public String editCash(
             Model model,
             @RequestParam("value") double value,
-            @RequestParam("idv")long id,
+            @RequestParam("idv") long id,
             @RequestParam("action") CashActionType action
 
     ) throws IOException, InterruptedException {
         // TODO: Заменить на то, что описано в комментарии к методу
-        accountService.editCash(id, value , action);
+        accountService.editCash(id, value, action);
 
         return "redirect:/account";
     }
@@ -142,26 +144,36 @@ public class MainController {
     ) throws IOException, InterruptedException {
         // TODO: Заменить на то, что описано в комментарии к методу
         accountService.transfer(value, from, to);
-//fillModel();
-        //return "main";
         return "redirect:/account";
     }
 
 
-
     private void fillModel(Model model, @Nullable List<String> errors, @Nullable String info) throws IOException, InterruptedException {
         String login = "bc-35982";
-        ClientData clientData=dataConverterService.getClientDataByLogin(login);
-        dataConverterService.addAccountData(clientData);   model.addAttribute("name", clientData.getLogin());
+        ClientData clientData = dataConverterService.getClientDataByLogin(login);
+        dataConverterService.addAccountData(clientData);
+        model.addAttribute("name", clientData.getLogin());
 
-        if(!clientData.getAccountDataList().isEmpty()) {
+        if (!clientData.getAccountDataList().isEmpty()) {
+            Set<ClientData> singleClientData = new HashSet<>();
+            singleClientData.add(clientData);
+            Set<AccountInfoDTO> myACC = dataConverterService.accInfoData(singleClientData);
+            Double summ = 0d;
+            for (AccountInfoDTO adto : myACC) {
+                summ += adto.getSum();
+            }
+            model.addAttribute("myaccount", myACC);
+            // clientData.getAccountDataList()
+            // );
+
+
             model.addAttribute("num", clientData.getAccountDataList().get(0).getId());
-            model.addAttribute("sum", clientData.getAccountDataList().get(0).getMoney());
-            Set<ClientData> fullAccountList=
+            model.addAttribute("sum", summ);
+            Set<ClientData> fullAccountList =
                     dataConverterService.getClientData();
 
             model.addAttribute("accounts",
-                    dataConverterService.accInfoData(fullAccountList) );
+                    dataConverterService.accInfoData(fullAccountList));
         }
         model.addAttribute("errors", null);
         model.addAttribute("info", "info");

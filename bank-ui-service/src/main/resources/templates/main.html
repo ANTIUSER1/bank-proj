@@ -29,19 +29,12 @@
             <div class="card">
 
                 <div class="card-body gap-3">
-                    <form action="/account" method="post">
-                        <div class="form-group">
-                            <label for="name">Фамилия Имя</label>
-                            <input class="form-control" id="name"
-                                   name="name" required
-                                   th:value="${name}" type="text"> <br/>
-                            SCHET <span th:text="${num}"/>
-                        </div>
-                        <div class="form-group">
-                            Сумма на счету, руб <span th:text="${sum}"/>
-                        </div>
-                        <button class="btn btn-secondary" type="submit">Сохранить изменения</button>
-                    </form>
+                    <div style="background:#ccccc0; font-size:19px;color:#aa5500;">
+                        <span th:text="${name}"/>
+                    </div>
+                    <div class="form-group">
+                        Всего на счетах, руб <span th:text="${sum}"/>
+                    </div>
                 </div>
             </div>
         </div>
@@ -49,7 +42,7 @@
     <hr/>
     <div class="row p-2">
         <div class="col">
-            <div class="card">
+            <div class="card" style="bacground:#fffff0;">
                 <div class="card-header">
                     Операции с наличными
                 </div>
@@ -59,7 +52,13 @@
                             <h6>
                                 <label for="cash_value">Сумма, руб.</label>
                             </h6>
-                            <input id="id" name="idv" th:value="${num}">
+                            <select class="form-select"
+                                    id="id" name="idv" required>
+                                <option th:each="acc : ${myaccount}"
+                                        th:text="${ acc.num +  '   '+acc.sum}"
+                                        th:value="${ acc.num }"
+                                />
+                            </select>
                             <input class="form-control"
                                    id="cash_value"
                                    name="value" placeholder="-SUMMA 100"
@@ -81,9 +80,11 @@
                 </h2>
                 <div class="card-body gap-3">
                     <form action="/transfer" method="post">
-                        <input
-                                id="from" name="from"
-                                required th:value="${num}"> <br/>
+                        <select class="form-select" id="from" name="from" required>
+                            <option th:each="acc : ${myaccount}"
+                                    th:text="${acc.fio+' [ schet '+acc.num+' , '+acc.sum+']' } "
+                                    th:value="${ acc.num}"/>
+                        </select>
                         <div class="form-group">
                             <h6>
                                 <label for="to_account">Кому</label>

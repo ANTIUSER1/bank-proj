@@ -15,7 +15,7 @@ public class JsonReaderConfig {
     }
 
     @Bean
-    HttpClient httpClient(){
-        return  HttpClient.newHttpClient();
+    HttpClient httpClient() {
+        return HttpClient.newHttpClient();
     }
 }

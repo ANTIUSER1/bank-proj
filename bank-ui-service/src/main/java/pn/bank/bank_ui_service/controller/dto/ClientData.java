@@ -23,6 +23,6 @@ public class ClientData implements ClientEntity, Comparable<ClientData> {
 
     @Override
     public int compareTo(ClientData o) {
-        return (int) (this.getId()-o.getId());
+        return (int) (this.getId() - o.getId());
     }
 }

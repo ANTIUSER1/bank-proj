@@ -30,7 +30,7 @@ public class AccountService {
     }
 
     public AccountInfoDTO getAccountInfoDTO(String login, String fio, int s, long num) {
-        aidto = new AccountInfoDTO(login, fio, s*Math.random(), num);
+        aidto = new AccountInfoDTO(login, fio, s * Math.random(), num);
         return aidto;
     }
 
@@ -48,16 +48,15 @@ public class AccountService {
     }
 
 
-
     public void editCash(Long id, Double sum, CashActionType cat) throws IOException, InterruptedException {
-   System.out.println(" EDIT CASH:   SUM "+sum+"   ; ID   "+id);
+        System.out.println(" EDIT CASH:   SUM " + sum + "   ; ID   " + id);
 
-       if(cat.equals(CashActionType.REMOVE))sum=-sum;
+        if (cat.equals(CashActionType.REMOVE)) sum = -sum;
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(accountURL+"/add-money/"+id+"/"+sum))
+                .uri(URI.create(accountURL + "/add-money/" + id + "/" + sum))
                 .GET()
                 .build();
-        HttpResponse<String> response =   httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
     }
 
@@ -69,10 +68,10 @@ public class AccountService {
         );
         //   "/transfer/{fromId}/{toId}/{summ}"
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(accountURL+"/transfer/"+from+"/"+to+"/"+s))
+                .uri(URI.create(accountURL + "/transfer/" + from + "/" + to + "/" + s))
                 .GET()
                 .build();
-        HttpResponse<String> response =   httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
     }
 }
