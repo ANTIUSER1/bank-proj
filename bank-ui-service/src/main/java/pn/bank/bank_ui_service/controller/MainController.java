@@ -7,10 +7,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import pn.bank.bank_ui_service.controller.dto.AccountInfoDTO;
-import pn.bank.bank_ui_service.controller.dto.CashActionType;
-import pn.bank.bank_ui_service.controller.dto.ClientData;
-import pn.bank.bank_ui_service.controller.stub.AccountStub;
+import pn.bank.bank_ui_service.data.AccountInfoDTO;
+import pn.bank.bank_ui_service.data.CashActionType;
+import pn.bank.bank_ui_service.data.ClientData;
 import pn.bank.bank_ui_service.services.AccountService;
 import pn.bank.bank_ui_service.services.FullDataConverterService;
 
@@ -42,9 +41,7 @@ import java.util.Set;
  */
 @Controller
 public class MainController {
-    // TODO: Удалить заглушку, так как используется только для ознакомительных целей
-    @Autowired
-    private AccountStub accountStub;
+
 
     @Autowired
     private AccountService accountService;

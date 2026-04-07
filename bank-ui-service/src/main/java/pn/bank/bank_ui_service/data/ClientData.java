@@ -1,4 +1,4 @@
-package pn.bank.bank_ui_service.controller.dto;
+package pn.bank.bank_ui_service.data;
 
 import lombok.Data;
 import lombok.ToString;

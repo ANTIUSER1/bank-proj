@@ -1,4 +1,4 @@
-package pn.bank.bank_ui_service.controller.dto;
+package pn.bank.bank_ui_service.data;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -13,6 +13,7 @@ public class AccountInfoDTO implements Comparable<AccountInfoDTO> {
     private String fio;
     private Double sum;
     private Long num;
+
 
     @Override
     public int compareTo(AccountInfoDTO o) {

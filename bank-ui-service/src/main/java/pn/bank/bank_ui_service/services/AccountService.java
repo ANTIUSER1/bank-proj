@@ -3,8 +3,8 @@ package pn.bank.bank_ui_service.services;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import pn.bank.bank_ui_service.controller.dto.AccountInfoDTO;
-import pn.bank.bank_ui_service.controller.dto.CashActionType;
+import pn.bank.bank_ui_service.data.AccountInfoDTO;
+import pn.bank.bank_ui_service.data.CashActionType;
 
 import java.io.IOException;
 import java.net.URI;
