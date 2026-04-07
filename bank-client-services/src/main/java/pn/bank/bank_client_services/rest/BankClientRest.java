@@ -32,6 +32,10 @@ public class BankClientRest {
         return bankClientService.findClientById(id);
     }
 
+    @GetMapping(value = "/client/{login}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Optional<ClientEntityImpl> clientByLogin(@PathVariable("login") String login) {
+        return bankClientService.findClientByLogin(login);
+    }
 
 //    @GetMapping(value = "create/{n}",  produces = MediaType.APPLICATION_JSON_VALUE)
 //    public List<BankClient> createClients(@PathVariable("n") int n) {

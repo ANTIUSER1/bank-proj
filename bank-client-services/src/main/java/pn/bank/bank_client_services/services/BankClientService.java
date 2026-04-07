@@ -24,6 +24,13 @@ public class BankClientService {
         return bankClientRepo.findById(id);
     }
 
+    public Optional<ClientEntityImpl> findClientByLogin(String login) {
+        List<ClientEntityImpl> clientEntities= bankClientRepo.findByLogin( login );
+        if(clientEntities.isEmpty())return Optional.empty();
+        return Optional.of(clientEntities.get(0));
+    }
+
+
 //
 //    public List<BankClient> createBankClients(int N) {
 //        List<BankClient> result = new ArrayList<>(N);
