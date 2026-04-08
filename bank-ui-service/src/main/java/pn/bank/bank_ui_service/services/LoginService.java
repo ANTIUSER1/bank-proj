@@ -11,36 +11,33 @@ import org.springframework.stereotype.Service;
 import pn.bank.bank_account_entity.data.ClientEntityImpl;
 import pn.bank.bank_ui_service.repo.ClientEntityRepo;
 
-import java.util.Optional;
-
 @Service
-public class LoginService implements UserDetailsService{
+public class LoginService implements UserDetailsService {
 
-    Logger log= LoggerFactory.getLogger(LoginService.class);
+    Logger log = LoggerFactory.getLogger(LoginService.class);
 
     @Autowired
     private ClientEntityRepo clientEntityRepo;
 
     public UserDetails convertToUserDetails(String login) throws Exception {
-    ClientEntityImpl  client=clientEntityRepo.findByLogin(login);
-      if(client!= null){
-System.out.println("-------CLIENT ");
-System.out.println("-------CLIENT ");
-System.out.println("-------CLIENT ");
-System.out.println("-------CLIENT ");
-System.out.println("--- "+client);
-        return User.withUsername(client.getLogin())
-//                .password(encoder.encode(userData.getPassword()))
-                .password(client.getPassword())
-                .accountExpired(false)
-                .accountLocked(false)
-                .credentialsExpired(false)
-                .disabled(false)
-                .build();}
-      else {
-          log.error("No client found");
-          throw  new Exception("login "+login+" is incorrect");
-      }
+        ClientEntityImpl client = clientEntityRepo.findByLogin(login);
+        if (client != null) {
+            System.out.println("-------CLIENT ");
+            System.out.println("-------CLIENT ");
+            System.out.println("-------CLIENT ");
+            System.out.println("-------CLIENT ");
+            System.out.println("--- " + client);
+            return User.withUsername(client.getLogin())
+                    .password(client.getPassword())
+                    .accountExpired(false)
+                    .accountLocked(false)
+                    .credentialsExpired(false)
+                    .disabled(false)
+                    .build();
+        } else {
+            log.error("No client found");
+            throw new Exception("login " + login + " is incorrect");
+        }
     }
 
     @Override

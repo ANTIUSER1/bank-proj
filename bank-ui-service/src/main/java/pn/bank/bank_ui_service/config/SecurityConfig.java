@@ -19,16 +19,16 @@ public class SecurityConfig {
         return security
                 .authorizeHttpRequests(customizer -> customizer.anyRequest().authenticated())
                 // Form-based с настройками по умолчанию
-               // .formLogin( c-> c.loginPage("/login"))
-               .formLogin(Customizer.withDefaults())
+                // .formLogin( c-> c.loginPage("/login"))
+                .formLogin(Customizer.withDefaults())
                 .build();
 
     }
+
     @Bean
     PasswordEncoder passwordEncoder() {
         return NoOpPasswordEncoder.getInstance();
     }
-
 
 
 }

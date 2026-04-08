@@ -29,5 +29,4 @@ public class ClientData implements ClientEntity, Comparable<ClientData> {
     }
 
 
-
 }

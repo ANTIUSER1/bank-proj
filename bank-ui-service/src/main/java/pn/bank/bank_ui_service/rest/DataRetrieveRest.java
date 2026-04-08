@@ -13,15 +13,14 @@ import pn.bank.bank_ui_service.services.FullDataConverterService;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 
 @RestController
 @RequestMapping("/td")
 public class DataRetrieveRest {
 
-@Autowired
-private ClientEntityRepo clientEntityRepo;
+    @Autowired
+    private ClientEntityRepo clientEntityRepo;
 
 
     @Autowired
@@ -48,8 +47,8 @@ private ClientEntityRepo clientEntityRepo;
 
 
     @GetMapping("/e/{login}")
-    public  ClientEntityImpl  getERByLogin(@PathVariable("login") String login) throws IOException, InterruptedException {
-        return  clientEntityRepo.findByLogin(login);
+    public ClientEntityImpl getERByLogin(@PathVariable("login") String login) throws IOException, InterruptedException {
+        return clientEntityRepo.findByLogin(login);
 
     }
 

@@ -11,7 +11,7 @@ import java.net.http.HttpClient;
 public class RequestVarContainer {
 
     @Value("${client.url}")
-protected String clientURL;
+    protected String clientURL;
 
     @Value("${account.url}")
     protected String accountURL;

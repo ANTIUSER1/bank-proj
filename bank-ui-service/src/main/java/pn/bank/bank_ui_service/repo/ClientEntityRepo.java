@@ -11,28 +11,27 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Optional;
 
 @Component
-public class ClientEntityRepo   extends RequestVarContainer {
+public class ClientEntityRepo extends RequestVarContainer {
 
 
-    Logger log= LoggerFactory.getLogger(LoginService.class);
+    Logger log = LoggerFactory.getLogger(LoginService.class);
 
-    public  ClientEntityImpl  findByLogin(String login){
+    public ClientEntityImpl findByLogin(String login) {
         try {
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(clientURL+"/client/"+login))
+                    .uri(URI.create(clientURL + "/client/" + login))
                     .GET()
                     .build();
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
-         System.out.println("\n---        CLIENT:::::\n "+response.body());
+            System.out.println("\n---        CLIENT:::::\n " + response.body());
 
-            ClientEntityImpl res=objectMapper.readValue(response.body(),ClientEntityImpl.class);
-            return  res;
+            ClientEntityImpl res = objectMapper.readValue(response.body(), ClientEntityImpl.class);
+            return res;
         } catch (IOException | InterruptedException e) {
-            log.error("No client with login {} or connection error ",login);
+            log.error("No client with login {} or connection error ", login);
             return null;
         }
 
