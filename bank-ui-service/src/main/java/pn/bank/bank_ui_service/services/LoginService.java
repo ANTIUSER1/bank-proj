@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import pn.bank.bank_account_entity.data.ClientEntityImpl;
 import pn.bank.bank_ui_service.repo.ClientEntityRepo;
@@ -13,7 +14,7 @@ import pn.bank.bank_ui_service.repo.ClientEntityRepo;
 import java.util.Optional;
 
 @Service
-public class LoginService {
+public class LoginService implements UserDetailsService{
 
     Logger log= LoggerFactory.getLogger(LoginService.class);
 
@@ -23,7 +24,11 @@ public class LoginService {
     public UserDetails convertToUserDetails(String login) throws Exception {
     ClientEntityImpl  client=clientEntityRepo.findByLogin(login);
       if(client!= null){
-
+System.out.println("-------CLIENT ");
+System.out.println("-------CLIENT ");
+System.out.println("-------CLIENT ");
+System.out.println("-------CLIENT ");
+System.out.println("--- "+client);
         return User.withUsername(client.getLogin())
 //                .password(encoder.encode(userData.getPassword()))
                 .password(client.getPassword())
@@ -36,5 +41,14 @@ public class LoginService {
           log.error("No client found");
           throw  new Exception("login "+login+" is incorrect");
       }
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        try {
+            return this.convertToUserDetails(username);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }
