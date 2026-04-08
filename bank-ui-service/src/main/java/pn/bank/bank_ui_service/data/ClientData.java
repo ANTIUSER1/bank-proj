@@ -15,6 +15,8 @@ public class ClientData implements ClientEntity, Comparable<ClientData> {
 
     private String login;
     private String password;
+    private String authority;
+
     private List<AccountData> accountDataList;
 
     public ClientData() {
@@ -25,4 +27,7 @@ public class ClientData implements ClientEntity, Comparable<ClientData> {
     public int compareTo(ClientData o) {
         return (int) (this.getId() - o.getId());
     }
+
+
+
 }
