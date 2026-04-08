@@ -7,6 +7,7 @@ public interface ClientEntity {
     String getLogin();
 
     String getPassword();
+    String getAuthority();
 
 
 }

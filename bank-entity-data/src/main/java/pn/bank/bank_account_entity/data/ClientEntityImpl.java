@@ -20,6 +20,7 @@ public class ClientEntityImpl implements ClientEntity {
 
     private String login;
     private String password;
+    private String authority;
 
     public ClientEntityImpl(String login, String password) {
         this.login = login;
