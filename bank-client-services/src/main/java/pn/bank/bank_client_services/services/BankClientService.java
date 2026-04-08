@@ -4,7 +4,7 @@ package pn.bank.bank_client_services.services;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import pn.bank.bank_client_services.entities.ClientEntityImpl;
+import pn.bank.bank_account_entity.data.ClientEntityImpl;
 import pn.bank.bank_client_services.repo.BankClientRepo;
 
 import java.util.List;

@@ -1,4 +1,4 @@
-package pn.bank.bank_client_services.entities;
+package pn.bank.bank_account_entity.data;
 
 import jakarta.persistence.*;
 import jakarta.persistence.Table;

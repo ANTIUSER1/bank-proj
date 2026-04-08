@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import pn.bank.bank_client_services.entities.ClientEntityImpl;
+import pn.bank.bank_account_entity.data.ClientEntityImpl;
 
 import java.util.ArrayList;
 import java.util.Optional;

@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import pn.bank.bank_client_services.entities.ClientEntityImpl;
+import pn.bank.bank_account_entity.data.ClientEntityImpl;
 import pn.bank.bank_client_services.services.BankClientService;
 
 import java.util.List;
