@@ -22,11 +22,6 @@ public class LoginService implements UserDetailsService {
     public UserDetails convertToUserDetails(String login) throws Exception {
         ClientEntityImpl client = clientEntityRepo.findByLogin(login);
         if (client != null) {
-            System.out.println("-------CLIENT ");
-            System.out.println("-------CLIENT ");
-            System.out.println("-------CLIENT ");
-            System.out.println("-------CLIENT ");
-            System.out.println("--- " + client);
             return User.withUsername(client.getLogin())
                     .password(client.getPassword())
                     .accountExpired(false)
