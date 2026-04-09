@@ -68,17 +68,17 @@ public class FullDataConverterService {
 
     public ClientData getClientDataByLogin(String login) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(clientURL+"/client/"+login))
+                .uri(URI.create(clientURL + "/client/" + login))
                 .GET()
                 .build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-        ClientData cd =objectMapper.readValue(response.body(), ClientData.class);
+        ClientData cd = objectMapper.readValue(response.body(), ClientData.class);
 //        List<ClientData> cd = objectMapper.readValue(response.body(),
 //                new TypeReference<List<ClientData>>() {
 //                });
-        System.out.println("CD:  "+cd);
+        System.out.println("CD:  " + cd);
 
-        return cd ;
+        return cd;
 
     }
 

@@ -1,11 +1,15 @@
 package pn.bank.bank_account_services.rest;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import pn.bank.bank_account_entity.messages.InfoMessages;
 import pn.bank.bank_account_services.entities.AccountEntityImpl;
 import pn.bank.bank_account_services.services.AccountService;
 
@@ -17,6 +21,7 @@ import java.util.Optional;
 @RequestMapping("/api/ac")
 public class AccountRest {
 
+    Logger log = LoggerFactory.getLogger(AccountRest.class);
     @Autowired
     private AccountService accountService;
 
@@ -44,11 +49,14 @@ public class AccountRest {
     }
 
     @GetMapping("/transfer/{fromId}/{toId}/{summ}")
-    public List<AccountEntityImpl> transferMoney(
+    public ResponseEntity<List<AccountEntityImpl>> transferMoney(
             @PathVariable("fromId") Long fromId,
             @PathVariable("toId") Long toId,
             @PathVariable("summ") Double summ) {
-        return accountService.transferMoney(fromId, toId, summ);
+        List<AccountEntityImpl>  res= accountService.transferMoney(fromId, toId, summ);
+        if(res == null ){
+           log.error(InfoMessages.TRANSFER_ERROR); }
+            return ResponseEntity.ok().body(res);
     }
 
 

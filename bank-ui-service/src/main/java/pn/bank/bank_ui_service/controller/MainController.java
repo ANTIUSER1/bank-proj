@@ -1,12 +1,14 @@
 package pn.bank.bank_ui_service.controller;
 
 import jakarta.annotation.Nullable;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import pn.bank.bank_account_entity.messages.InfoMessages;
 import pn.bank.bank_ui_service.data.AccountInfoDTO;
 import pn.bank.bank_ui_service.data.CashActionType;
 import pn.bank.bank_ui_service.data.ClientData;
@@ -39,6 +41,7 @@ import java.util.Set;
  * <p>
  * С примерами использования можно ознакомиться в тестовом классе заглушке AccountStub
  */
+@Slf4j
 @Controller
 public class MainController {
 
@@ -73,6 +76,21 @@ public class MainController {
         return "main";
     }
 
+    @GetMapping("/norm")
+    public String getAccountNorm(Model model) throws IOException, InterruptedException {
+        // TODO: Заменить на то, что описано в комментарии к методу
+        fillModel(model, null, null);
+        model.addAttribute("info", InfoMessages.TRANSFER_INFO);
+
+        return "main";
+    }
+
+    @GetMapping("/err-transfer")
+    public String getAccountError(Model model) throws IOException, InterruptedException {
+        fillModel(model, null, null);
+        model.addAttribute("errors", InfoMessages.TRANSFER_ERROR);
+        return "main";
+    }
 
     /**
      * POST /account.
@@ -140,15 +158,19 @@ public class MainController {
             @RequestParam("from") long from
     ) throws IOException, InterruptedException {
         // TODO: Заменить на то, что описано в комментарии к методу
-        accountService.transfer(value, from, to);
-        return "redirect:/account";
+        if (accountService.transfer(value, from, to) == null) {
+            log.error(InfoMessages.TRANSFER_ERROR);
+            return "redirect:/err-transfer";
+        }
+        log.error(InfoMessages.TRANSFER_INFO);
+        return "redirect:/norm";
     }
 
 
     private void fillModel(Model model, @Nullable List<String> errors, @Nullable String info) throws IOException, InterruptedException {
         String login = "a";
         ClientData clientData = dataConverterService.getClientDataByLogin(login);
-        System.out.println("-----     CLIENT DATA:   "+clientData);
+        System.out.println("-----     CLIENT DATA:   " + clientData);
         dataConverterService.addAccountData(clientData);
         model.addAttribute("name", clientData.getLogin());
 
@@ -174,7 +196,7 @@ public class MainController {
                     dataConverterService.accInfoData(fullAccountList));
         }
         model.addAttribute("errors", null);
-        model.addAttribute("info", "info");
+        //     model.addAttribute("info", "info");
 
         /*
         AccountInfoDTO adto = accountService.getAccountInfoDTOFixed();

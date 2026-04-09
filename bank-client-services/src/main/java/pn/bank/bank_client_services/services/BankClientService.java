@@ -3,7 +3,6 @@ package pn.bank.bank_client_services.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import pn.bank.bank_account_entity.data.ClientEntityImpl;
 import pn.bank.bank_client_services.repo.BankClientRepo;
 
@@ -25,8 +24,8 @@ public class BankClientService {
     }
 
     public Optional<ClientEntityImpl> findClientByLogin(String login) {
-        List<ClientEntityImpl> clientEntities= bankClientRepo.findByLogin( login );
-        if(clientEntities.isEmpty())return Optional.empty();
+        List<ClientEntityImpl> clientEntities = bankClientRepo.findByLogin(login);
+        if (clientEntities.isEmpty()) return Optional.empty();
         return Optional.of(clientEntities.get(0));
     }
 

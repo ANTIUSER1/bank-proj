@@ -2,8 +2,10 @@ package pn.bank.bank_account_services.entities;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.SneakyThrows;
 import lombok.ToString;
 import pn.bank.bank_account_entity.data.AccountEntity;
+import pn.bank.bank_account_services.error.TransferException;
 
 
 @Data
@@ -27,6 +29,7 @@ public class AccountEntityImpl implements AccountEntity {
         this.clientId = clientId;
         this.money = money;
     }
+
 
     public AccountEntityImpl changeMoney(Double summ) {
         this.money += summ;

@@ -1,8 +1,11 @@
 package pn.bank.bank_ui_service.services;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import pn.bank.bank_account_entity.messages.InfoMessages;
 import pn.bank.bank_ui_service.data.AccountInfoDTO;
 import pn.bank.bank_ui_service.data.CashActionType;
 
@@ -16,6 +19,7 @@ import java.util.List;
 @Service
 public class AccountService {
 
+    Logger log = LoggerFactory.getLogger(AccountService.class);
     @Value("${account.url}")
     private String accountURL;
 
@@ -60,7 +64,7 @@ public class AccountService {
 
     }
 
-    public void transfer(double s, Long from, Long to) throws IOException, InterruptedException {
+    public HttpResponse<String> transfer(double s, Long from, Long to) throws IOException, InterruptedException {
         System.out.println(
                 " FROM " + from
                         + "\n TO   " + from
@@ -72,6 +76,12 @@ public class AccountService {
                 .GET()
                 .build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-
+        System.out.println("---   TRANSFER RESULT: " + response.body().isEmpty());
+        if (response.body().isEmpty()) {
+            log.error(InfoMessages.TRANSFER_ERROR);
+            return null;
+        }
+        log.error("++TRANSFER +  " + InfoMessages.TRANSFER_INFO);
+        return response;
     }
 }

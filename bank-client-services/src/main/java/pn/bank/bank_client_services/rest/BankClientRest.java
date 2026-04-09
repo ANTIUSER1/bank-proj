@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import pn.bank.bank_account_entity.data.ClientEntityImpl;
 import pn.bank.bank_client_services.services.BankClientService;
 
@@ -22,7 +21,7 @@ public class BankClientRest {
     private BankClientService bankClientService;
 
 
-    @GetMapping( produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public List<ClientEntityImpl> findAllClients() {
         return bankClientService.findAll();
     }

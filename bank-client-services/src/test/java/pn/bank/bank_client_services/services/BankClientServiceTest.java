@@ -22,7 +22,7 @@ class BankClientServiceTest {
 
     @BeforeEach
     void init() {
-        bc = new ClientEntityImpl( "b", "p");
+        bc = new ClientEntityImpl("b", "p");
     }
 
     @Test

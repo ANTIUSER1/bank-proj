@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pn.bank.bank_account_services.entities.AccountEntityImpl;
+import pn.bank.bank_account_services.error.TransferException;
 import pn.bank.bank_account_services.repo.AccountRepo;
 
 import java.io.IOException;
@@ -42,21 +43,31 @@ public class AccountService {
         return accountRepo.findById(id);
     }
 
-    @Transactional
+
     public List<AccountEntityImpl> transferMoney(Long fromId, Long toId, Double summ) {
         List<AccountEntityImpl> res = new ArrayList<>();
         Optional<AccountEntityImpl> accFrom = this.findById(fromId);
         Optional<AccountEntityImpl> accTo = this.findById(toId);
-        if (accTo.isPresent() && accFrom.isPresent()) {
-            AccountEntityImpl accountFrom = accFrom.get();
-            AccountEntityImpl accountTo = accTo.get();
-            accountFrom = accountFrom.changeMoney(-summ);
-            accountTo = accountTo.changeMoney(summ);
-            res.add(accountFrom);
-            res.add(accountTo);
-            return accountRepo.saveAll(res);
-        }
-        return res;
+          if (accTo.isPresent() && accFrom.isPresent()) {
+             AccountEntityImpl accountFrom = accFrom.get();
+             AccountEntityImpl accountTo = accTo.get();
+             double fm=accountFrom.getMoney();
+
+
+              if(fm-summ<0){
+                 return null;
+             }
+
+             accountFrom = accountFrom.changeMoney(-summ);
+             accountTo = accountTo.changeMoney(summ);
+             res.add(accountFrom);
+             res.add(accountTo);
+             return accountRepo.saveAll(res);
+         }
+         return res;
+
+
+
     }
 
     public List<AccountEntityImpl> findByClientId(Long cid) throws IOException, InterruptedException {
