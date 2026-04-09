@@ -146,8 +146,9 @@ public class MainController {
 
 
     private void fillModel(Model model, @Nullable List<String> errors, @Nullable String info) throws IOException, InterruptedException {
-        String login = "bc-35982";
+        String login = "a";
         ClientData clientData = dataConverterService.getClientDataByLogin(login);
+        System.out.println("-----     CLIENT DATA:   "+clientData);
         dataConverterService.addAccountData(clientData);
         model.addAttribute("name", clientData.getLogin());
 

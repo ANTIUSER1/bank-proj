@@ -3,6 +3,7 @@ package pn.bank.bank_ui_service.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -17,10 +18,20 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity security) throws Exception {
         return security
-                .authorizeHttpRequests(customizer -> customizer.anyRequest().authenticated())
-                // Form-based с настройками по умолчанию
-                // .formLogin( c-> c.loginPage("/login"))
+//                .authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.POST, "/**")
+//                        .authenticated())
+//                .csrf(c->c.disable())
+//                .authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.PUT, "/**")
+//                        .authenticated())
+//               //
+                .authorizeHttpRequests(
+                        c -> c
+                                .anyRequest()
+                                .authenticated())
+                .csrf(c->c.disable())
                 .formLogin(Customizer.withDefaults())
+
+
                 .build();
 
     }

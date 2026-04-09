@@ -11,8 +11,8 @@ import java.util.List;
 @Data
 @ToString
 public class ClientData implements ClientEntity, Comparable<ClientData> {
-    private Long id;
 
+    private Long id;
     private String login;
     private String password;
     private String authority;
