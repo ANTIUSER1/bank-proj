@@ -14,6 +14,7 @@ import pn.bank.bank_ui_service.data.CashActionType;
 import pn.bank.bank_ui_service.data.ClientData;
 import pn.bank.bank_ui_service.services.AccountService;
 import pn.bank.bank_ui_service.services.FullDataConverterService;
+import pn.bank.bank_ui_service.services.LoginService;
 
 import java.io.IOException;
 import java.util.HashSet;
@@ -45,6 +46,9 @@ import java.util.Set;
 @Controller
 public class MainController {
 
+
+    @Autowired
+    private LoginService loginService;
 
     @Autowired
     private AccountService accountService;
@@ -168,9 +172,9 @@ public class MainController {
 
 
     private void fillModel(Model model, @Nullable List<String> errors, @Nullable String info) throws IOException, InterruptedException {
-        String login = "a";
+
+        String login = loginService.getClient().getLogin();
         ClientData clientData = dataConverterService.getClientDataByLogin(login);
-        System.out.println("-----     CLIENT DATA:   " + clientData);
         dataConverterService.addAccountData(clientData);
         model.addAttribute("name", clientData.getLogin());
 

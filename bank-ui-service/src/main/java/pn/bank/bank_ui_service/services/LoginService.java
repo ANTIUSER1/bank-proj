@@ -1,5 +1,6 @@
 package pn.bank.bank_ui_service.services;
 
+import lombok.Getter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,11 +17,13 @@ public class LoginService implements UserDetailsService {
 
     Logger log = LoggerFactory.getLogger(LoginService.class);
 
+    @Getter
+    ClientEntityImpl client;
     @Autowired
     private ClientEntityRepo clientEntityRepo;
 
     public UserDetails convertToUserDetails(String login) throws Exception {
-        ClientEntityImpl client = clientEntityRepo.findByLogin(login);
+       client = clientEntityRepo.findByLogin(login);
         if (client != null) {
             return User.withUsername(client.getLogin())
                     .password(client.getPassword())
