@@ -4,9 +4,7 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import pn.bank.bank_account_services.entities.AccountEntityImpl;
-import pn.bank.bank_account_services.error.TransferException;
 import pn.bank.bank_account_services.repo.AccountRepo;
 
 import java.io.IOException;
@@ -22,9 +20,9 @@ import java.util.Optional;
 public class AccountService {
 
     @Value("${service.client-url}")
-    private  String clientUrl;
+    private String clientUrl;
 
-    private  HttpClient httpClient;
+    private HttpClient httpClient;
 
 
     @Autowired
@@ -48,24 +46,23 @@ public class AccountService {
         List<AccountEntityImpl> res = new ArrayList<>();
         Optional<AccountEntityImpl> accFrom = this.findById(fromId);
         Optional<AccountEntityImpl> accTo = this.findById(toId);
-          if (accTo.isPresent() && accFrom.isPresent()) {
-             AccountEntityImpl accountFrom = accFrom.get();
-             AccountEntityImpl accountTo = accTo.get();
-             double fm=accountFrom.getMoney();
+        if (accTo.isPresent() && accFrom.isPresent()) {
+            AccountEntityImpl accountFrom = accFrom.get();
+            AccountEntityImpl accountTo = accTo.get();
+            double fm = accountFrom.getMoney();
 
 
-              if(fm-summ<0){
-                 return null;
-             }
+            if (fm - summ < 0) {
+                return null;
+            }
 
-             accountFrom = accountFrom.changeMoney(-summ);
-             accountTo = accountTo.changeMoney(summ);
-             res.add(accountFrom);
-             res.add(accountTo);
-             return accountRepo.saveAll(res);
-         }
-         return res;
-
+            accountFrom = accountFrom.changeMoney(-summ);
+            accountTo = accountTo.changeMoney(summ);
+            res.add(accountFrom);
+            res.add(accountTo);
+            return accountRepo.saveAll(res);
+        }
+        return res;
 
 
     }
@@ -83,13 +80,13 @@ public class AccountService {
     }
 
     public Optional<AccountEntityImpl> addMoney(Long id, Double money) throws Exception {
-        Optional<AccountEntityImpl> accountEntityOptional=accountRepo.findById(id);
-        if(accountEntityOptional.isPresent()){
-            AccountEntityImpl account=accountEntityOptional.get();
-            account=account.changeMoney(money);
-            return Optional.of( accountRepo.save(account) );
+        Optional<AccountEntityImpl> accountEntityOptional = accountRepo.findById(id);
+        if (accountEntityOptional.isPresent()) {
+            AccountEntityImpl account = accountEntityOptional.get();
+            account = account.changeMoney(money);
+            return Optional.of(accountRepo.save(account));
         }
-       throw new Exception("There is no Account of "+id);
+        throw new Exception("There is no Account of " + id);
 
     }
 

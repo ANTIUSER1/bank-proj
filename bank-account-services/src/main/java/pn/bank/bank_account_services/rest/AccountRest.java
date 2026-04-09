@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import pn.bank.bank_account_entity.messages.InfoMessages;
 import pn.bank.bank_account_services.entities.AccountEntityImpl;
 import pn.bank.bank_account_services.services.AccountService;
@@ -53,13 +52,12 @@ public class AccountRest {
             @PathVariable("fromId") Long fromId,
             @PathVariable("toId") Long toId,
             @PathVariable("summ") Double summ) {
-        List<AccountEntityImpl>  res= accountService.transferMoney(fromId, toId, summ);
-        if(res == null ){
-           log.error(InfoMessages.TRANSFER_ERROR); }
-            return ResponseEntity.ok().body(res);
+        List<AccountEntityImpl> res = accountService.transferMoney(fromId, toId, summ);
+        if (res == null) {
+            log.error(InfoMessages.TRANSFER_ERROR);
+        }
+        return ResponseEntity.ok().body(res);
     }
-
-
 
 
     //************************************

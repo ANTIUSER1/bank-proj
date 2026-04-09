@@ -15,42 +15,41 @@ import java.util.Optional;
 @SpringBootTest
 class AccountServiceTest {
 
+    Account acFrom;
+    Account acTo;
+    List<Account> accList;
     @MockitoBean
     private AccountService accountService;
 
-     Account acFrom;
-     Account acTo;
-    List<Account> accList;
-
     @BeforeEach
-    void init(){
-        acFrom =new Account(1L, 5000.0);
+    void init() {
+        acFrom = new Account(1L, 5000.0);
         acFrom.setId(1L);
-        acTo =new Account(2L, 15000.0);
-        accList=new ArrayList<>();
-        accList.add(acFrom );
-        accList.add( acTo);
+        acTo = new Account(2L, 15000.0);
+        accList = new ArrayList<>();
+        accList.add(acFrom);
+        accList.add(acTo);
     }
 
 
     @Test
     void findById() {
         Mockito.when(accountService.findById(1L)).thenReturn(Optional.of(acFrom));
-         Assertions.assertEquals(1L,accountService.findById(1L).get().getId() );
-        Assertions.assertTrue(accountService.findById(1L).isPresent() );
+        Assertions.assertEquals(1L, accountService.findById(1L).get().getId());
+        Assertions.assertTrue(accountService.findById(1L).isPresent());
     }
 
     @Test
     void transferMoney() {
         Mockito.when(accountService.transferMoney(1L, 2L, 10.0))
                 .thenReturn(accList);
-Assertions.assertEquals(2, accList.size());
-Assertions.assertEquals(10000, accList.get(1).getMoney()- accList.get(0).getMoney());
+        Assertions.assertEquals(2, accList.size());
+        Assertions.assertEquals(10000, accList.get(1).getMoney() - accList.get(0).getMoney());
     }
 
     @Test
     void findByClientId() throws IOException, InterruptedException {
         Mockito.when(accountService.findByClientId(1L)).thenReturn(new ArrayList<>());
-      Assertions.assertEquals(0,  accountService.findByClientId(1L).size());
+        Assertions.assertEquals(0, accountService.findByClientId(1L).size());
     }
 }
