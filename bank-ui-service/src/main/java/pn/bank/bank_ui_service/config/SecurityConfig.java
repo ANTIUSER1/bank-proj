@@ -17,12 +17,6 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
-//                .authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.POST, "/**")
-//                        .authenticated())
-//                .csrf(c->c.disable())
-//                .authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.PUT, "/**")
-//                        .authenticated())
-//               //
                 .authorizeHttpRequests(
                         c -> c
                                 .anyRequest()
@@ -33,11 +27,6 @@ public class SecurityConfig {
 
                 .build();
 
-    }
-
-    @Bean
-    PasswordEncoder passwordEncoder() {
-        return NoOpPasswordEncoder.getInstance();
     }
 
 
