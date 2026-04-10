@@ -15,8 +15,8 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity security) throws Exception {
-        return security
+    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        return http
 //                .authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.POST, "/**")
 //                        .authenticated())
 //                .csrf(c->c.disable())
