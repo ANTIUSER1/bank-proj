@@ -32,8 +32,12 @@ spring:
             client-id: _a-front-vitro
             # Тут указываем токен из Client credentials из Keycloak
             client-secret: Aq8t01DeUxjTo4HfI6XbxIDvThu32jXK
-            authorization-grant-type: client_credentials
-            scope: openid
+
+            authorization-grant-type: authorization_code
+            scope: openid,profile,roles
+
+#            authorization-grant-type: client_credentials
+#            scope: openid
         provider:
           keycloak:
             # Указываем полный путь до нашего Realm в Keycloak

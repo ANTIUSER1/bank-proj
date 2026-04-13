@@ -18,12 +18,12 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(authz -> authz//.antMatchers(HttpMethod.GET, "/foos/**")
 
+//       .anyRequest() .authenticated())
        .anyRequest() .permitAll())
                 .oauth2ResourceServer(
                                 oauth2 -> oauth2.jwt(Customizer.withDefaults())
 
         );
-
         return http.build();
     }
 }
