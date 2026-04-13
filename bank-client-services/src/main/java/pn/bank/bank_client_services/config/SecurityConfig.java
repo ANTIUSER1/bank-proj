@@ -17,10 +17,12 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(authz -> authz//.antMatchers(HttpMethod.GET, "/foos/**")
-                        .anyRequest() .permitAll())
-//                        .anyRequest() .authenticated())
+
+       .anyRequest() .permitAll())
                 .oauth2ResourceServer(
-                        oauth2 -> oauth2.jwt(Customizer.withDefaults()));
+                                oauth2 -> oauth2.jwt(Customizer.withDefaults())
+
+        );
 
         return http.build();
     }
