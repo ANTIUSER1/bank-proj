@@ -14,7 +14,6 @@ import pn.bank.bank_account_entity.data.GrantedAuthorityImpl;
 import java.util.*;
 
 @Configuration
-
 public class JWTConfig {
 
     @Value("${spring.security.oauth2.resourceserver.jwt.issuer-uri}")
