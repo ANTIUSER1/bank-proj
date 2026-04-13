@@ -1,0 +1,58 @@
+
+
+client:
+  url: http://192.168.2.200:9900/client/api/bc
+account:
+  url: http://192.168.2.200:9900/account/api/ac
+
+
+
+server:
+  port: 7070
+
+
+spring:
+  application:
+    name: bank-ui-service
+
+  config:
+    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
+#    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
+
+
+
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            # Указываем провайдера, должно совпадать с тем, что указано в
+            # oauth2Client.setDefaultClientRegistrationId
+            provider: keycloak
+            client-id: _a-front-vitro
+            # Тут указываем токен из Client credentials из Keycloak
+            client-secret: Aq8t01DeUxjTo4HfI6XbxIDvThu32jXK
+
+            authorization-grant-type: authorization_code
+            scope: openid,profile,roles
+
+#            authorization-grant-type: client_credentials
+#            scope: openid
+        provider:
+          keycloak:
+            # Указываем полный путь до нашего Realm в Keycloak
+            issuer-uri: http://192.168.2.200:8282/realms/abs1
+#            issuer-uri: http://192.168.2.200:8282/realms/absolute
+
+
+
+
+eureka:
+  instance:
+    hostname: 192.168.2.200
+
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    serviceUrl:
+      defaultZone: http://192.168.2.200:9090/eureka/

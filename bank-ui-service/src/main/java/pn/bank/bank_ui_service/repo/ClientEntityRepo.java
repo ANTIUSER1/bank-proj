@@ -19,6 +19,8 @@ public class ClientEntityRepo extends RequestVarContainer {
     Logger log = LoggerFactory.getLogger(LoginService.class);
 
     public ClientEntityImpl findByLogin(String login) {
+
+        System.out.println("TRY LOGIN AS "+login);
         try {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(clientURL + "/client/" + login))

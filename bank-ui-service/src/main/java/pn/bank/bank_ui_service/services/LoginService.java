@@ -23,19 +23,19 @@ public class LoginService implements UserDetailsService {
     private ClientEntityRepo clientEntityRepo;
 
     public UserDetails convertToUserDetails(String login) throws Exception {
-       client = clientEntityRepo.findByLogin(login);
-        if (client != null) {
-            return User.withUsername(client.getLogin())
-                    .password(client.getPassword())
+//       client = clientEntityRepo.findByLogin(login);
+//        if (client != null) {
+            return User.withUsername(login)
+                    .password( "zaq"   )
                     .accountExpired(false)
                     .accountLocked(false)
                     .credentialsExpired(false)
                     .disabled(false)
                     .build();
-        } else {
-            log.error("No client found");
-            throw new Exception("login " + login + " is incorrect");
-        }
+//        } else {
+//            log.error("No client found");
+//            throw new Exception("login " + login + " is incorrect");
+//        }
     }
 
     @Override
