@@ -1,3 +1,12 @@
+
+
+client:
+  url: http://192.168.2.200:9900/client/api/bc
+account:
+  url: http://192.168.2.200:9900/account/api/ac
+
+
+
 server:
   port: 7070
 
@@ -42,9 +51,3 @@ eureka:
     fetch-registry: true
     serviceUrl:
       defaultZone: http://192.168.2.200:9090/eureka/
-
-
-client:
-  url: http://192.168.2.200:9900/client/api/bc
-account:
-  url: http://192.168.2.200:9900/account/api/ac
