@@ -12,7 +12,7 @@ spring:
       resourceserver:
         jwt:
           # Указываем полный путь до нашего Realm в Keycloak
-          issuer-uri: http://192.168.2.200:8282/realms/absolute
+          issuer-uri: http://192.168.2.200:8282/realms/ultra
 
 
 

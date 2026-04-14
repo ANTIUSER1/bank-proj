@@ -40,6 +40,7 @@ spring:
 #            scope: openid
         provider:
           keycloak:
+
             # Указываем полный путь до нашего Realm в Keycloak
             issuer-uri: http://192.168.2.200:8282/realms/abs1
 #            issuer-uri: http://192.168.2.200:8282/realms/absolute

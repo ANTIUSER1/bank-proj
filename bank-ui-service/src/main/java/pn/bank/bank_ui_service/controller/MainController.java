@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import pn.bank.bank_account_entity.data.ClientEntity;
 import pn.bank.bank_account_entity.messages.InfoMessages;
 import pn.bank.bank_ui_service.data.AccountInfoDTO;
 import pn.bank.bank_ui_service.data.CashActionType;
@@ -73,7 +74,7 @@ public class MainController {
      * 3. Текущего пользователя можно получить из контекста Security
      */
     @GetMapping("/account")
-    public String getAccount(Model model) throws IOException, InterruptedException {
+    public String getAccount(Model model) throws Exception {
         // TODO: Заменить на то, что описано в комментарии к методу
         fillModel(model, null, null);
 
@@ -81,7 +82,7 @@ public class MainController {
     }
 
     @GetMapping("/norm")
-    public String getAccountNorm(Model model) throws IOException, InterruptedException {
+    public String getAccountNorm(Model model) throws Exception {
         // TODO: Заменить на то, что описано в комментарии к методу
         fillModel(model, null, null);
         model.addAttribute("info", InfoMessages.TRANSFER_INFO);
@@ -90,7 +91,7 @@ public class MainController {
     }
 
     @GetMapping("/err-transfer")
-    public String getAccountError(Model model) throws IOException, InterruptedException {
+    public String getAccountError(Model model) throws Exception {
         fillModel(model, null, null);
         model.addAttribute("errors", InfoMessages.TRANSFER_ERROR);
         return "main";
@@ -111,7 +112,7 @@ public class MainController {
     public String editAccount(
             Model model,
             @RequestParam("name") String name
-    ) throws IOException, InterruptedException {
+    ) throws Exception {
         // TODO: Заменить на то, что описано в комментарии к методу
         fillModel(model, null, null);
 
@@ -171,9 +172,12 @@ public class MainController {
     }
 
 
-    private void fillModel(Model model, @Nullable List<String> errors, @Nullable String info) throws IOException, InterruptedException {
+    private void fillModel(Model model, @Nullable List<String> errors, @Nullable String info) throws Exception {
+        ClientEntity client=loginService.getClient();
+if(client==null) return;
 
-        String login = loginService.getClient().getLogin();
+  String login = client.getLogin();
+        System.out.println("FILL "+login);
         ClientData clientData = dataConverterService.getClientDataByLogin(login);
         dataConverterService.addAccountData(clientData);
         model.addAttribute("name", clientData.getLogin());
@@ -181,7 +185,8 @@ public class MainController {
         if (!clientData.getAccountDataList().isEmpty()) {
             Set<ClientData> singleClientData = new HashSet<>();
             singleClientData.add(clientData);
-            Set<AccountInfoDTO> myACC = dataConverterService.accInfoData(singleClientData);
+            Set<AccountInfoDTO> myACC = new HashSet<>();
+                    //dataConverterService.accInfoData(singleClientData);
             Double summ = 0d;
             for (AccountInfoDTO adto : myACC) {
                 summ += adto.getSum();
@@ -191,6 +196,7 @@ public class MainController {
             // );
 
 
+            model.addAttribute("num",22);
             model.addAttribute("num", clientData.getAccountDataList().get(0).getId());
             model.addAttribute("sum", summ);
             Set<ClientData> fullAccountList =

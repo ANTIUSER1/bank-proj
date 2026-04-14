@@ -1,0 +1,58 @@
+
+
+client:
+  url: http://192.168.2.200:9900/client/api/bc
+account:
+  url: http://192.168.2.200:9900/account/api/ac
+
+
+
+server:
+  port: 7070
+
+
+spring:
+  application:
+    name: bank-ui-service
+
+  config:
+    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
+#    import: configserver:http://192.168.2.200:9999 # Параметры подключения к Config Server
+
+
+  security:
+    oauth2:
+      client:
+        provider:
+          keycloak: 
+            authorization-uri: http://192.168.2.200:8282/realms/ultra/protocol/openid-connect/auth
+            token-uri: http://192.168.2.200:8282/realms/ultra/protocol/openid-connect/token
+            jwk-set-uri: 192.168.2.200:8282/realms/ultra/protocol/openid-connect/certs
+        registration:
+          keycloak:
+            authorizationGrantType: authorization_code
+            provider: keycloak
+            client-id: ultra-b
+            client-secret:   EBGtmiyCFr4GJEDXzwA9XMRYFfck4D4A
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
+#     http://192.168.2.200:7070/login/oauth2/code/*
+
+#            redirect-uri: "http://localhost:7070/account"
+#            redirect-uri: "http://192.168.2.200:7070"
+#            redirect-uri: "/"
+            scope: openid, profile, email
+
+
+
+
+
+eureka:
+  instance:
+    hostname: 192.168.2.200
+
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    serviceUrl:
+      defaultZone: http://192.168.2.200:9090/eureka/
