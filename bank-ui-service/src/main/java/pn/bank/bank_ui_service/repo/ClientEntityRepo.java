@@ -19,15 +19,12 @@ public class ClientEntityRepo extends RequestVarContainer {
     Logger log = LoggerFactory.getLogger(LoginService.class);
 
     public ClientEntityImpl findByLogin(String login) {
-
         try {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(clientURL + "/client/" + login))
                     .GET()
                     .build();
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-
-            System.out.println("\n---        CLIENT:::::\n " + response.body());
 
             ClientEntityImpl res = objectMapper.readValue(response.body(), ClientEntityImpl.class);
             return res;

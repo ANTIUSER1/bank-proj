@@ -177,7 +177,6 @@ public class MainController {
 if(client==null) return;
 
   String login = client.getLogin();
-        System.out.println("FILL "+login);
         ClientData clientData = dataConverterService.getClientDataByLogin(login);
         dataConverterService.addAccountData(clientData);
         model.addAttribute("name", clientData.getLogin());

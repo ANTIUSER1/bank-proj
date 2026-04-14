@@ -73,10 +73,6 @@ public class FullDataConverterService {
                 .build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
         ClientData cd = objectMapper.readValue(response.body(), ClientData.class);
-//        List<ClientData> cd = objectMapper.readValue(response.body(),
-//                new TypeReference<List<ClientData>>() {
-//                });
-        System.out.println("CD:  " + cd);
 
         return cd;
 
