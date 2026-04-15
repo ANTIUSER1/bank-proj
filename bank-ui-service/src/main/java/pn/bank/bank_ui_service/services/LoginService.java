@@ -33,7 +33,6 @@ public class LoginService implements UserDetailsService {
             username = user.getAttributes().get("preferred_username").toString().trim();
             UserDetails ud = convertToUserDetails(username);
         }
-        System.out.println("RETURNING CLIENT:    " + client);
         return client;
     }
 

@@ -64,18 +64,14 @@ public class AccountService {
     }
 
     public HttpResponse<String> transfer(double s, Long from, Long to) throws IOException, InterruptedException {
-        System.out.println(
-                " FROM " + from
-                        + "\n TO   " + from
-                        + "\n s    " + s
-        );
+
         //   "/transfer/{fromId}/{toId}/{summ}"
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(accountURL + "/transfer/" + from + "/" + to + "/" + s))
                 .GET()
                 .build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-        System.out.println("---   TRANSFER RESULT: " + response.body().isEmpty());
+
         if (response.body().isEmpty()) {
             log.error(InfoMessages.TRANSFER_ERROR);
             return null;

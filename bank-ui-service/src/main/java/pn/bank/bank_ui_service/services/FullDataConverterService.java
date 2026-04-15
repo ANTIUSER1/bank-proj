@@ -100,8 +100,6 @@ public class FullDataConverterService {
         List<AccountData> result = objectMapper.readValue(response.body(),
                 new TypeReference<List<AccountData>>() {
                 });
-        System.out.println("---     ---------RESPONCE: " + response.body());
-        System.out.println("---     ---------RESULT: " + result);
 
         return result;
     }
@@ -113,8 +111,7 @@ public class FullDataConverterService {
                 .GET()
                 .build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-        System.out.println("RESPONSE---RESP::: "+response.body());
-        List<AccountData> accountDataList =
+          List<AccountData> accountDataList =
                 objectMapper.readValue(response.body(),
                         new TypeReference<List<AccountData>>() {
                         });
