@@ -22,8 +22,7 @@ public class ClientEntityRepo extends RequestVarContainer {
         try {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(clientURL + "/client/" + login))
-                    .GET()
-                    .build();
+                    .GET().build();
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
             ClientEntityImpl res = objectMapper.readValue(response.body(), ClientEntityImpl.class);
