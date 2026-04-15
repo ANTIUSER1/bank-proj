@@ -1,0 +1,15 @@
+server:
+  port: 9090
+
+
+spring:
+  application:
+    name: bank-eureka-server-config
+
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    serviceUrl:
+      defaultZone: http://192.168.2.200:9090/eureka/
