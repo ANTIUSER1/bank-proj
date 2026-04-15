@@ -35,8 +35,6 @@ spring:
             authorization-grant-type: authorization_code
             scope: openid,profile,roles
 
-        #            authorization-grant-type: client_credentials
-        #            scope: openid
         provider:
           keycloak:
             # token-uri: http://192.168.2.200:8282/realms/ultra/protocol/openid-connect/token
@@ -44,43 +42,6 @@ spring:
             # Указываем полный путь до нашего Realm в Keycloak
             issuer-uri: http://192.168.2.200:8282/realms/ultra
             #            issuer-uri: http://192.168.2.200:8282/realms/absolute
-
-#  security:
-#    oauth2:
-#      client:
-#        provider:
-#          keycloak:
-#            authorization-uri: http://192.168.2.200:8282/realms/ultra/protocol/openid-connect/auth
-#            token-uri: http://192.168.2.200:8282/realms/ultra/protocol/openid-connect/token
-#            jwk-set-uri: 192.168.2.200:8282/realms/ultra/protocol/openid-connect/certs
-#        registration:
-#          keycloak:
-#            # Указываем провайдера, должно совпадать с тем, что указано в
-#            # oauth2Client.setDefaultClientRegistrationId
-#            provider: keycloak
-#            client-id: ultra-b
-#            # Тут указываем токен из Client credentials из Keycloak
-#            client-secret: EBGtmiyCFr4GJEDXzwA9XMRYFfck4D4A
-##spring.security.oauth2.client.registration.keycloak.client-secret
-#            authorization-grant-type: authorization_code
-#            scope: openid,profile,roles
-#            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
-
-
-#            authorizationGrantType: authorization_code
-#            provider: keycloak
-#            client-id: ultra-b
-
-#            client-secret:   EBGtmiyCFr4GJEDXzwA9XMRYFfck4D4A
-#            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
-
-#     http://192.168.2.200:7070/login/oauth2/code/*
-
-#            redirect-uri: "http://localhost:7070/account"
-#            redirect-uri: "http://192.168.2.200:7070"
-#            redirect-uri: "/"
-#            scope: openid, profile, email
-
 
 
 
