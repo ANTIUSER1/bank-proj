@@ -5,7 +5,6 @@ import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-import pn.bank.bank_account_entity.data.ClientEntity;
 
 @Data
 @Entity
