@@ -33,72 +33,17 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain clientSecurityFilterChain(
             HttpSecurity http
-          //  ClientRegistrationRepository clientRegistrationRepository
     ) throws Exception {
         http.oauth2Login(Customizer.withDefaults());
-//        http.logout((logout) -> {
-//            var logoutSuccessHandler =
-//                    new OidcClientInitiatedLogoutSuccessHandler(clientRegistrationRepository);
-//            logoutSuccessHandler.setPostLogoutRedirectUri("{baseUrl}/");
-//            logout.logoutSuccessHandler(logoutSuccessHandler);
-//        });
         http.csrf(c -> c.disable());
 
         http.authorizeHttpRequests(requests -> {requests
             .anyRequest()
                     .authenticated();
-//            requests.requestMatchers("/", "/favicon.ico").permitAll();
-//            requests.requestMatchers("/nice").hasAuthority("NICE");
-//            requests.anyRequest().denyAll();
         });
 
         return http.build();
     }
 
-    /*
-    @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http
-                .authorizeHttpRequests(
-                        c -> c
-                                .anyRequest()
-                                .authenticated())
-                .csrf(c -> c.disable())
-                .formLogin(Customizer.withDefaults())
 
-
-                .build();
-
-    }
-*/
-
-/*
-    // Источник описаний клиентов с одним статическим клиентом Google.
-    @Bean
-    public ClientRegistrationRepository clientRegistrationRepository() {
-        return new InMemoryClientRegistrationRepository(this.googleClientRegistration());
-    }
-
-    // Сервис для выполнения авторизации клиентов, а также их хранения на время жизни токена.
-    @Bean
-    public OAuth2AuthorizedClientService authorizedClientService(
-            ClientRegistrationRepository clientRegistrationRepository) {
-        return new InMemoryOAuth2AuthorizedClientService(clientRegistrationRepository);
-    }
-
-    // Репозиторий-обёртка для ReactiveOAuth2AuthorizedClientService
-    @Bean
-    public OAuth2AuthorizedClientRepository authorizedClientRepository(
-         OAuth2AuthorizedClientService authorizedClientService) {
-        return new AuthenticatedPrincipalOAuth2AuthorizedClientRepository(authorizedClientService);
-//        return new AuthenticatedPrincipalServerOAuth2AuthorizedClientRepository(authorizedClientService);
-    }
-
-    private ClientRegistration googleClientRegistration() {
-        return CommonOAuth2Provider.GOOGLE.getBuilder("google")
-                .clientId("ultra-b")
-                .clientSecret(secret)
-                .build();
-    }
-*/
 }

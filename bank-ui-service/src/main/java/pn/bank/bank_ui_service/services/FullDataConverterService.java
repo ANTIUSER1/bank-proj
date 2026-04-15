@@ -5,9 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import pn.bank.bank_ui_service.data.AccountData;
-import pn.bank.bank_ui_service.data.AccountInfoDTO;
-import pn.bank.bank_ui_service.data.ClientData;
+
 
 import java.io.IOException;
 import java.net.URI;

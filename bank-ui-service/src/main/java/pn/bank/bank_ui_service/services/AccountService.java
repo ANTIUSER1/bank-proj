@@ -53,7 +53,6 @@ public class AccountService {
 
 
     public void editCash(Long id, Double sum, CashActionType cat) throws IOException, InterruptedException {
-        System.out.println(" EDIT CASH:   SUM " + sum + "   ; ID   " + id);
 
         if (cat.equals(CashActionType.REMOVE)) sum = -sum;
         HttpRequest request = HttpRequest.newBuilder()
